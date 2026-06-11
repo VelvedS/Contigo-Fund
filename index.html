@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contigo Fund — Homepage Concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Kaushan+Script&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="contigo-home/logo.png" type="image/png">
+<style>
+  :root { --orange: #E84116; --teal: #198087; --purple: #5E2F8E; --cream: #FAF4EA; --char: #151515; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--cream); color: var(--char); font-family: "Archivo", sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
+  .tricolor { display: flex; height: 10px; }
+  .tricolor span { flex: 1; }
+  .tricolor span:nth-child(1) { background: var(--orange); }
+  .tricolor span:nth-child(2) { background: var(--teal); }
+  .tricolor span:nth-child(3) { background: var(--purple); }
+  main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; padding: 48px 24px; }
+  .logo { width: 180px; }
+  .logo img { width: 100%; display: block; }
+  h1 { font-weight: 800; font-size: clamp(26px, 3.4vw, 40px); letter-spacing: -0.01em; text-align: center; }
+  h1 .script { font-family: "Kaushan Script", cursive; font-weight: 400; color: var(--orange); }
+  .cards { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+  .card { display: block; text-decoration: none; color: inherit; background: #fff; border: 2px solid var(--char); border-radius: 18px; padding: 28px 32px; width: 320px; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(21,21,21,0.16); }
+  .card .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; color: var(--cream); margin-bottom: 14px; }
+  .card--1 .tag { background: var(--teal); }
+  .card--2 .tag { background: var(--purple); }
+  .card h2 { font-size: 21px; font-weight: 800; margin-bottom: 8px; }
+  .card p { font-size: 14.5px; color: rgba(21,21,21,0.65); line-height: 1.5; }
+  .card .go { display: inline-block; margin-top: 16px; font-weight: 700; color: var(--orange); }
+  footer { text-align: center; font-size: 13px; color: rgba(21,21,21,0.5); padding: 20px; }
+</style>
+</head>
+<body>
+<div class="tricolor"><span></span><span></span><span></span></div>
+<main>
+  <div class="logo"><img src="contigo-home/logo.png" alt="Contigo Fund"></div>
+  <h1>Homepage concepts — <span class="script">elige una</span></h1>
+  <div class="cards">
+    <a class="card card--1" href="homepage-v1.html">
+      <span class="tag">Concept 1</span>
+      <h2>Warm &amp; Radiant</h2>
+      <p>Cream canvas, radiating sun arcs, staggered photo gallery, full-bleed partner spotlight.</p>
+      <span class="go">View concept →</span>
+    </a>
+    <a class="card card--2" href="homepage-v2.html">
+      <span class="tag">Concept 2</span>
+      <h2>Movement Poster</h2>
+      <p>Dark textured hero, cut-out photo frames, fanned pillar cards, pinned story panels.</p>
+      <span class="go">View concept →</span>
+    </a>
+  </div>
+</main>
+<footer>Contigo Fund · homepage design concepts · June 2026</footer>
+<div class="tricolor"><span></span><span></span><span></span></div>
+</body>
+</html>
