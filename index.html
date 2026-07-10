@@ -3,58 +3,64 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contigo Fund — Homepage Concepts</title>
+<title>Contigo Fund — Homepage Directions</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Kaushan+Script&amp;display=swap" rel="stylesheet">
-<link rel="icon" href="contigo-home/logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&amp;family=Kaushan+Script&amp;display=swap" rel="stylesheet">
 <style>
-  :root { --orange: #E84116; --teal: #198087; --purple: #5E2F8E; --cream: #FAF4EA; --char: #151515; }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { background: var(--cream); color: var(--char); font-family: "Archivo", sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
-  .tricolor { display: flex; height: 10px; }
-  .tricolor span { flex: 1; }
-  .tricolor span:nth-child(1) { background: var(--orange); }
-  .tricolor span:nth-child(2) { background: var(--teal); }
-  .tricolor span:nth-child(3) { background: var(--purple); }
-  main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; padding: 48px 24px; }
-  .logo { width: 180px; }
-  .logo img { width: 100%; display: block; }
-  h1 { font-weight: 800; font-size: clamp(26px, 3.4vw, 40px); letter-spacing: -0.01em; text-align: center; }
-  h1 .script { font-family: "Kaushan Script", cursive; font-weight: 400; color: var(--orange); }
-  .cards { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
-  .card { display: block; text-decoration: none; color: inherit; background: #fff; border: 2px solid var(--char); border-radius: 18px; padding: 28px 32px; width: 320px; transition: transform 0.25s ease, box-shadow 0.25s ease; }
-  .card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(21,21,21,0.16); }
-  .card .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; color: var(--cream); margin-bottom: 14px; }
-  .card--1 .tag { background: var(--teal); }
-  .card--2 .tag { background: var(--purple); }
-  .card h2 { font-size: 21px; font-weight: 800; margin-bottom: 8px; }
-  .card p { font-size: 14.5px; color: rgba(21,21,21,0.65); line-height: 1.5; }
-  .card .go { display: inline-block; margin-top: 16px; font-weight: 700; color: var(--orange); }
-  footer { text-align: center; font-size: 13px; color: rgba(21,21,21,0.5); padding: 20px; }
+  :root{
+    --orange:#E84116; --teal:#198087; --purple:#5E2F8E;
+    --cream:#FAF4EA; --ink:#151515; --sand:#F7E6C9;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--cream);color:var(--ink);font-family:"Archivo",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+  a{color:var(--teal)}
+  a:hover{color:var(--orange)}
+  .banner{display:grid;grid-template-columns:1fr 1fr 1fr;height:14px}
+  .banner span:nth-child(1){background:var(--orange)}
+  .banner span:nth-child(2){background:var(--teal)}
+  .banner span:nth-child(3){background:var(--purple)}
+  main{flex:1;width:min(880px,92vw);margin:0 auto;padding:clamp(48px,8vh,96px) 0}
+  .script{font-family:"Kaushan Script",cursive;color:var(--orange);font-size:clamp(28px,4vw,40px);display:block;margin-bottom:4px}
+  h1{font-size:clamp(30px,4.5vw,46px);font-weight:800;letter-spacing:-.01em;line-height:1.05}
+  p.lede{margin:16px 0 40px;font-size:17px;line-height:1.55;max-width:56ch;color:#3c3a36}
+  .list{display:grid;gap:14px}
+  .card{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;
+    background:#fff;border:1px solid #e8ddcc;padding:22px 26px;text-decoration:none;color:var(--ink)}
+  .card:hover{border-color:var(--orange);color:var(--ink)}
+  .num{font-family:"Kaushan Script",cursive;font-size:30px;color:var(--teal);width:44px}
+  .card:nth-child(2) .num{color:var(--orange)}
+  .card:nth-child(3) .num{color:var(--purple)}
+  .card h2{font-size:20px;font-weight:750}
+  .card small{display:block;margin-top:4px;font-size:14px;color:#6b675f;font-weight:400}
+  .go{font-weight:700;color:var(--orange)}
+  footer{width:min(880px,92vw);margin:0 auto;padding:20px 0 36px;font-size:13px;color:#8a857b}
 </style>
 </head>
 <body>
-<div class="tricolor"><span></span><span></span><span></span></div>
+<div class="banner" aria-hidden="true"><span></span><span></span><span></span></div>
 <main>
-  <div class="logo"><img src="contigo-home/logo.png" alt="Contigo Fund"></div>
-  <h1>Homepage concepts — <span class="script">elige una</span></h1>
-  <div class="cards">
-    <a class="card card--1" href="homepage-v1.html">
-      <span class="tag">Concept 1</span>
-      <h2>Warm &amp; Radiant</h2>
-      <p>Cream canvas, radiating sun arcs, staggered photo gallery, full-bleed partner spotlight.</p>
-      <span class="go">View concept →</span>
+  <span class="script">Contigo</span>
+  <h1>Homepage design directions</h1>
+  <p class="lede">Three high-fidelity design references for the Contigo Fund homepage. Same content and brand system — three different visual metaphors. See README.md for full handoff documentation.</p>
+  <div class="list">
+    <a class="card" href="home-1.html">
+      <span class="num">1</span>
+      <span><h2>Raíces — the root system</h2><small>A living vine grows down the page, from seed to canopy</small></span>
+      <span class="go">View →</span>
     </a>
-    <a class="card card--2" href="homepage-v2.html">
-      <span class="tag">Concept 2</span>
-      <h2>Movement Poster</h2>
-      <p>Dark textured hero, cut-out photo frames, fanned pillar cards, pinned story panels.</p>
-      <span class="go">View concept →</span>
+    <a class="card" href="home-2.html">
+      <span class="num">2</span>
+      <span><h2>Mural — the painted wall</h2><small>Brush-masked photos and a chalk line drawn across plaster</small></span>
+      <span class="go">View →</span>
+    </a>
+    <a class="card" href="home-3.html">
+      <span class="num">3</span>
+      <span><h2>Hilos — the woven cloth</h2><small>Photo patches stitched to a loom, joined by a golden thread</small></span>
+      <span class="go">View →</span>
     </a>
   </div>
 </main>
-<footer>Contigo Fund · homepage design concepts · June 2026</footer>
-<div class="tricolor"><span></span><span></span><span></span></div>
+<footer>Contigo Fund · design handoff package · July 2026</footer>
 </body>
 </html>

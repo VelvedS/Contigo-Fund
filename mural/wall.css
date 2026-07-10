@@ -1,0 +1,248 @@
+/* ============================================================================
+   CONTIGO FUND · EL MURAL — wall.css
+   The wall itself: base coat, texture, chrome (nav, action rail), type system,
+   buttons, chalk line, annotation layer, reduced-motion fallbacks.
+   Elementor 4.2 mapping: every custom property below = a registered Variable;
+   .stencil / .script / .painted etc. = global Classes.
+   ========================================================================== */
+
+:root{
+  /* — the muralist's cans (Elementor Variables) — */
+  --cream:#FAF4EA;
+  --ink:#151515;
+  --orange:#E84116;
+  --teal:#198087;
+  --purple:#5E2F8E;
+  --gold:#F2B33D;
+  --coral:#E6684A;
+  --sand:#F7E6C9;
+  /* derived washes */
+  --cream-warm:#F6EDDD;
+  --night:#181512;
+  --night-2:#1E1A15;
+  --dusk:#2A1846;
+  --paper:#FBF7EF;
+  /* type (Elementor Variables — type scale) */
+  --f-sans:"Archivo",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --f-script:"Kaushan Script",cursive;
+  --wrap:1200px;
+  --nav-h:64px;
+  --ease-back:cubic-bezier(.34,1.56,.5,1);
+  --ease-brush:cubic-bezier(.6,.04,.2,1);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html,body{background:var(--cream)}
+body{
+  font-family:var(--f-sans);color:var(--ink);
+  font-size:17px;line-height:1.55;
+  overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+::selection{background:var(--orange);color:var(--cream)}
+
+/* ---------------------------------------------------------------- THE WALL
+   One continuous textured wall behind everything. Fixed layer (cheap tiled
+   SVG turbulence data-URIs — NOT a live filter), passages tint it via
+   section backgrounds at low opacity so the plaster always shows through. */
+#wall{position:fixed;inset:0;z-index:-2;background:var(--cream);pointer-events:none}
+#wall .grain,#wall .streaks,#wall .stains{position:absolute;inset:0}
+#wall .grain{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .24 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23g)'/%3E%3C/svg%3E");
+  opacity:.16;mix-blend-mode:multiply;
+}
+#wall .streaks{ /* base-coat roller passes */
+  background:
+    repeating-linear-gradient(93deg,rgba(21,21,21,.028) 0 3px,transparent 3px 9px,rgba(255,255,255,.05) 9px 12px,transparent 12px 34px),
+    repeating-linear-gradient(0deg,rgba(21,21,21,.015) 0 120px,rgba(255,255,255,.03) 120px 240px);
+}
+#wall .stains{
+  background:
+    radial-gradient(52vw 40vh at 12% 18%,rgba(242,179,61,.07),transparent 62%),
+    radial-gradient(48vw 44vh at 88% 34%,rgba(25,128,135,.06),transparent 60%),
+    radial-gradient(60vw 40vh at 50% 88%,rgba(230,104,74,.05),transparent 65%);
+}
+
+/* ------------------------------------------------------------- TRICOLOR
+   Signature brand device — 3 flat blocks, flush to the very top edge. */
+.tricolor{position:fixed;top:0;left:0;right:0;height:8px;z-index:60;display:flex;pointer-events:none}
+.tricolor span{flex:1;display:block}
+.tricolor span:nth-child(1){background:var(--orange)}
+.tricolor span:nth-child(2){background:var(--teal)}
+.tricolor span:nth-child(3){background:var(--purple)}
+
+/* ------------------------------------------------------------------ TYPE */
+.wrap{width:min(var(--wrap),100% - 3rem);margin-inline:auto}
+.script{font-family:var(--f-script);font-weight:400;line-height:1.1}
+.stencil{ /* stencil ink — spaced caps, slight edge bite via text-shadow specks */
+  font-family:var(--f-sans);font-weight:800;text-transform:uppercase;
+  letter-spacing:.14em;font-stretch:112%;
+}
+.mono{font-family:var(--f-mono)}
+.eyebrow{
+  font-family:var(--f-mono);font-size:.74rem;font-weight:600;letter-spacing:.22em;
+  text-transform:uppercase;display:inline-flex;align-items:center;gap:.7em;
+}
+.eyebrow::before{content:"";width:2.2em;height:3px;background:currentColor;opacity:.8;border-radius:1px}
+.title-mural{ /* monumental passage headline */
+  font-weight:900;font-stretch:120%;text-transform:uppercase;
+  font-size:clamp(2.4rem,6vw,4.6rem);line-height:.94;letter-spacing:-.01em;
+  text-wrap:balance;
+}
+.title-2{font-weight:800;font-stretch:110%;font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.08;text-wrap:balance}
+.body-lg{font-size:clamp(1.06rem,1.5vw,1.3rem);line-height:1.6;text-wrap:pretty}
+.body-md{font-size:1rem;line-height:1.62;text-wrap:pretty}
+.es-accent{color:var(--teal);font-family:var(--f-script);font-size:1.25em;line-height:1}
+
+/* --------------------------------------------------------------- BUTTONS
+   Painted-sign CTAs — hand-painted signboard, not web pill. */
+.sign{
+  display:inline-flex;align-items:center;gap:.55em;
+  font-family:var(--f-sans);font-weight:800;font-stretch:108%;
+  text-transform:uppercase;letter-spacing:.08em;font-size:.95rem;
+  padding:.85em 1.5em;text-decoration:none;cursor:pointer;border:0;
+  color:var(--cream);background:var(--orange);
+  border-radius:3px 10px 4px 12px / 10px 4px 12px 4px; /* uneven brush corners */
+  box-shadow:0 2px 0 rgba(21,21,21,.28),0 10px 22px -12px rgba(232,65,22,.55);
+  position:relative;isolation:isolate;
+  transition:transform .18s var(--ease-back),box-shadow .18s ease;
+}
+.sign::after{ /* wet sheen */
+  content:"";position:absolute;inset:2px 3px auto 3px;height:38%;border-radius:inherit;
+  background:linear-gradient(180deg,rgba(255,255,255,.22),transparent);z-index:-1;
+}
+.sign:hover{transform:translateY(-2px) rotate(-.5deg);box-shadow:0 4px 0 rgba(21,21,21,.28),0 16px 30px -12px rgba(232,65,22,.6)}
+.sign:active{transform:translateY(0) scale(.985)}
+.sign.teal{background:var(--teal);box-shadow:0 2px 0 rgba(21,21,21,.28),0 10px 22px -12px rgba(25,128,135,.55)}
+.sign.ghost{ /* stencil outline sign */
+  background:transparent;color:var(--ink);
+  box-shadow:none;border:2.5px solid var(--ink);
+}
+.sign.ghost:hover{background:var(--ink);color:var(--cream)}
+.on-dark .sign.ghost{color:var(--cream);border-color:var(--cream)}
+.on-dark .sign.ghost:hover{background:var(--cream);color:var(--ink)}
+.sign .arr{font-family:var(--f-script);font-size:1.15em;letter-spacing:0;text-transform:none}
+.sign:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+
+/* ------------------------------------------------------------------- NAV */
+.nav{
+  position:sticky;top:0;z-index:50;padding-top:8px; /* sits below tricolor */
+  background:color-mix(in oklab,var(--cream) 96%,transparent);
+  border-bottom:1px solid rgba(21,21,21,.1);
+}
+.nav-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:var(--nav-h)}
+.brand img{height:40px;width:auto}
+.nav-links{display:flex;align-items:center;gap:1.35rem}
+.nav-links a:not(.sign){
+  font-weight:600;font-size:.86rem;text-decoration:none;color:var(--ink);
+  position:relative;padding:.35em 0;letter-spacing:.01em;white-space:nowrap;
+}
+.nav-links a:not(.sign)::after{ /* painted underline — brush dab */
+  content:"";position:absolute;left:-2%;right:-2%;bottom:-1px;height:5px;
+  background:var(--teal);border-radius:40% 60% 55% 45%/70% 40% 65% 35%;
+  transform:scaleX(0);transform-origin:left;transition:transform .28s var(--ease-brush);
+  opacity:.9;
+}
+.nav-links a:not(.sign):hover::after,.nav-links a:not(.sign)[aria-current="true"]::after{transform:scaleX(1)}
+.nav .sign{font-size:.8rem;padding:.65em 1.2em}
+.nav-burger{display:none}
+@media (max-width:1080px){
+  .nav-links a:not(.sign){display:none}
+  .nav-links .sign{display:inline-flex}
+}
+
+/* ------------------------------------------------------------ ACTION RAIL
+   Persistent action rail — edge rail desktop / sticky bottom bar mobile. */
+.rail{
+  position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:48;
+  display:flex;flex-direction:column;gap:6px;padding:6px;
+}
+.rail a{
+  writing-mode:vertical-rl;text-orientation:mixed;
+  font-family:var(--f-mono);font-weight:600;font-size:.72rem;letter-spacing:.14em;
+  text-transform:uppercase;text-decoration:none;color:var(--cream);
+  background:var(--ink);padding:1em .55em;border-radius:6px 3px 3px 6px;
+  box-shadow:-4px 4px 12px -6px rgba(21,21,21,.4);
+  transition:transform .2s var(--ease-back),background .2s;
+  border-left:3px solid transparent;
+}
+.rail a:hover{transform:translateX(-4px)}
+.rail a.hot{background:var(--orange)}
+.rail a:nth-child(2):hover{background:var(--teal)}
+.rail a:nth-child(3):hover{background:var(--purple)}
+.rail a:nth-child(4):hover{background:var(--teal)}
+@media (max-width:900px){
+  .rail{
+    top:auto;right:0;bottom:0;left:0;transform:none;
+    flex-direction:row;background:var(--ink);padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+    justify-content:space-between;gap:8px;
+  }
+  .rail a{writing-mode:horizontal-tb;flex:1;text-align:center;padding:.8em .4em;border-radius:6px;border-left:0;box-shadow:none}
+  body{padding-bottom:58px}
+}
+
+/* ------------------------------------------------------------- CHALK LINE
+   The painter's chalk snap-line — one SVG path built through [data-chalk]
+   anchors, stroke-dashoffset scrubbed on scroll (GSAP ScrollTrigger zone). */
+#chalk{position:absolute;top:0;left:0;width:100%;z-index:1;pointer-events:none}
+#chalk path{
+  fill:none;stroke:var(--teal);stroke-width:2.5;
+  stroke-dasharray:7 9; /* chalk dashes; JS layers dashoffset scrub on top */
+  opacity:.85;
+}
+#chalk .tipdot{fill:var(--orange)}
+@media (max-width:900px){#chalk{display:none}}
+
+/* ------------------------------------------------------------ ANNOTATIONS
+   Build-handoff layer — toggled from the Tweaks panel (body.show-annos).
+   data-anno = Elementor 4.2 Atomic mapping · data-mod = modular content zone */
+:where([data-anno],[data-mod]){position:relative}
+body.show-annos [data-anno]::after,body.show-annos [data-mod]::before{
+  position:absolute;z-index:41;left:0;top:0;max-width:34ch;
+  font-family:var(--f-mono);font-size:10.5px;line-height:1.45;font-weight:500;
+  letter-spacing:0;text-transform:none;white-space:normal;text-align:left;
+  padding:.5em .7em;pointer-events:none;
+  border-radius:2px;box-shadow:0 6px 18px -8px rgba(21,21,21,.5);
+}
+body.show-annos [data-anno]::after{
+  content:attr(data-anno);
+  background:var(--ink);color:#9EE7DC;border-left:3px solid var(--teal);
+  transform:translateY(-30%);
+}
+body.show-annos [data-mod]::before{
+  content:"⟳ MODULAR — " attr(data-mod);
+  background:var(--purple);color:#F3E9FF;border-left:3px solid var(--gold);
+  transform:translateY(-110%);
+}
+body.show-annos [data-anno]{outline:1.5px dashed rgba(25,128,135,.75);outline-offset:3px}
+body.show-annos [data-mod]{outline:1.5px dashed rgba(94,47,142,.8);outline-offset:5px}
+
+/* ---------------------------------------------------------------- FOOTER helpers */
+.skip{
+  position:absolute;left:-9999px;top:0;z-index:100;background:var(--ink);color:var(--cream);
+  padding:.8em 1.2em;font-weight:700;
+}
+.skip:focus{left:12px;top:12px}
+
+/* ------------------------------------------------- TWEAK VARIANTS
+   body.gentle — toned-down paint · body.soft-wall — quieter plaster */
+body.gentle .scrollcue i{animation:none}
+body.gentle .wet .script::after{animation:none;background:none}
+body.gentle .drips i{transition-duration:.001s}
+body.gentle .pw,body.gentle .pw.slow{transition-duration:.55s}
+body.gentle [data-slap]{transform:translateY(-10px) rotate(var(--tilt,-1.2deg))}
+body.soft-wall #wall .grain{opacity:.08}
+body.soft-wall #wall .streaks{opacity:.5}
+body.soft-wall #wall .stains{opacity:.55}
+
+/* ------------------------------------------------- REDUCED MOTION / print
+   Fallback: the finished mural as a static artwork — everything painted. */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s !important;animation-delay:0s !important;transition-duration:.001s !important}
+  .pw,.reveal,[data-stamp],[data-roller]{opacity:1 !important;transform:none !important;clip-path:none !important;filter:none}
+}

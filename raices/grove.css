@@ -1,0 +1,225 @@
+/* ============================================================================
+   CONTIGO FUND · RAÍCES — core system (tokens, strata, vine, chrome)
+   Build map: WordPress + Elementor Pro (flexbox containers) + GSAP ScrollTrigger
+   • #strata = stacked FIXED gradient layers (soil→canopy) — opacity scrubbed
+   • #vine   = ONE SVG path down the whole page — stroke-dashoffset scrubbed
+   ========================================================================== */
+
+:root{
+  --ink:#151515;
+  --purple:#5E2F8E;
+  --teal:#198087;
+  --orange:#E84116;
+  --coral:#E6684A;
+  --gold:#F2B33D;
+  --sand:#F7E6C9;
+  --cream:#FAF4EA;
+  --paper:#FFF9F0;
+
+  --pride:linear-gradient(90deg,#E84116,#F2B33D,#4B9E5F,#198087,#4E5FA8,#5E2F8E);
+
+  --heading-font:"Archivo",system-ui,sans-serif;
+  --body-font:"Archivo",system-ui,sans-serif;
+  --mono-font:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --script-font:"Kaushan Script",cursive;
+
+  --title-display:clamp(2.9rem,1.9rem + 5vw,6.2rem);
+  --title-1:clamp(2.2rem,1.6rem + 3vw,4rem);
+  --title-2:clamp(1.7rem,1.35rem + 1.8vw,2.7rem);
+  --title-3:clamp(1.25rem,1.1rem + .8vw,1.7rem);
+  --body-lg:clamp(1.06rem,1rem + .35vw,1.3rem);
+  --body:1rem;
+  --body-sm:.92rem;
+  --label:.78rem;
+
+  --gutter:clamp(20px,4vw,56px);
+  --ease:cubic-bezier(.22,.9,.3,1);
+  --rise:.85s;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:var(--body-font);font-size:var(--body);
+  line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:2px}
+.wrap{width:min(1140px,100% - 2*var(--gutter));margin-inline:auto;position:relative}
+
+/* ---------- type ---------------------------------------------------------- */
+.title-display{font-family:var(--heading-font);font-size:var(--title-display);line-height:.98;
+  font-weight:800;font-stretch:112%;letter-spacing:-.02em;text-wrap:balance}
+.title-1{font-family:var(--heading-font);font-size:var(--title-1);line-height:1.04;
+  font-weight:800;font-stretch:110%;letter-spacing:-.018em;text-wrap:balance}
+.title-2{font-family:var(--heading-font);font-size:var(--title-2);line-height:1.12;
+  font-weight:700;font-stretch:106%;letter-spacing:-.012em;text-wrap:balance}
+.title-3{font-family:var(--heading-font);font-size:var(--title-3);line-height:1.22;font-weight:700;text-wrap:balance}
+.body-lg{font-size:var(--body-lg);line-height:1.58;text-wrap:pretty}
+.body-sm{font-size:var(--body-sm);line-height:1.55}
+.script{font-family:var(--script-font);font-weight:400;line-height:1}
+.eyebrow{display:inline-flex;align-items:center;gap:.7em;font-family:var(--mono-font);font-size:var(--label);
+  font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.eyebrow::before{content:"//";opacity:.65}
+.mono{font-family:var(--mono-font)}
+.lede{max-width:44rem;margin-top:1.3rem;opacity:.94;text-wrap:pretty}
+
+/* dark-soil sections */
+.dk{color:var(--paper)}
+.dk .eyebrow{color:var(--gold)}
+
+/* ---------- buttons -------------------------------------------------------- */
+.btn{display:inline-flex;align-items:center;gap:.55em;font-weight:700;font-size:var(--body-sm);line-height:1;
+  padding:.95em 1.6em;border-radius:999px;border:2px solid transparent;
+  transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .2s,color .2s,border-color .2s}
+.btn .ci{transition:transform .2s var(--ease)}
+.btn:hover .ci{transform:translateX(3px)}
+.btn-primary{background:var(--orange);color:#FFF6ED;box-shadow:0 6px 26px rgba(232,65,22,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(232,65,22,.48)}
+.btn-ghost{border-color:rgba(21,21,21,.4);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--orange);color:var(--orange);transform:translateY(-2px)}
+.dk .btn-ghost{border-color:rgba(255,249,240,.55);color:var(--paper)}
+.dk .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn-gold{background:var(--gold);color:var(--ink);box-shadow:0 6px 24px rgba(242,179,61,.35)}
+.btn-gold:hover{transform:translateY(-2px)}
+
+/* ---------- tri-color signature strip -------------------------------------- */
+.tricolor{position:fixed;top:0;left:0;right:0;height:6px;display:flex;z-index:220}
+.tricolor span{flex:1}
+.tricolor span:nth-child(1){background:var(--orange)}
+.tricolor span:nth-child(2){background:var(--teal)}
+.tricolor span:nth-child(3){background:var(--purple)}
+.tricolor-inline{display:flex;height:8px}
+.tricolor-inline span{flex:1}
+.tricolor-inline span:nth-child(1){background:var(--orange)}
+.tricolor-inline span:nth-child(2){background:var(--teal)}
+.tricolor-inline span:nth-child(3){background:var(--purple)}
+
+/* ============================================================================
+   THE STRATA — soil→canopy background field.
+   Elementor: fixed full-viewport containers w/ Background Gradient;
+   opacity scrubbed via GSAP ScrollTrigger (scrub:true).
+   ========================================================================== */
+#strata{position:fixed;inset:0;z-index:-3;pointer-events:none}
+#strata .layer{position:absolute;inset:0;opacity:0;will-change:opacity}
+.layer-ground{background:linear-gradient(180deg,#FAF4EA 0%,#FAF2E2 62%,#F7E6C9 100%);opacity:1}
+.layer-topsoil{background:linear-gradient(180deg,#F1DDBB 0%,#E3C093 46%,#B98455 78%,#7A4E33 100%)}
+.layer-deepsoil{background:linear-gradient(180deg,#4A2E1E 0%,#241610 40%,#151515 72%,#1D1128 100%)}
+.layer-trunk{background:linear-gradient(180deg,#3A2418 0%,#8A5A34 26%,#E3C093 58%,#F7E6C9 84%,#FAF4EA 100%)}
+.layer-canopy{background:linear-gradient(180deg,#FAF4EA 0%,#FDF8EF 50%,#F3EBDC 100%)}
+.layer-dusk{background:linear-gradient(180deg,#F3EBDC 0%,#8D7BA8 34%,#4A2570 68%,#2B1640 100%)}
+/* soil speckle — pebbles & mineral flecks, fade with their layers */
+.layer-topsoil::after,.layer-deepsoil::after{content:"";position:absolute;inset:0;opacity:.55;
+  background-image:radial-gradient(2px 2px at 14% 22%,rgba(21,21,21,.35),transparent 60%),
+    radial-gradient(1.5px 1.5px at 31% 58%,rgba(250,244,234,.22),transparent 60%),
+    radial-gradient(2px 2px at 47% 34%,rgba(242,179,61,.3),transparent 60%),
+    radial-gradient(1.5px 1.5px at 63% 70%,rgba(21,21,21,.3),transparent 60%),
+    radial-gradient(2px 2px at 78% 26%,rgba(230,104,74,.28),transparent 60%),
+    radial-gradient(1.5px 1.5px at 88% 62%,rgba(250,244,234,.2),transparent 60%),
+    radial-gradient(2px 2px at 8% 82%,rgba(94,47,142,.3),transparent 60%),
+    radial-gradient(1.5px 1.5px at 55% 90%,rgba(242,179,61,.24),transparent 60%)}
+
+/* ============================================================================
+   THE GROWING LINE — one SVG path, stroke-dashoffset scrubbed (GSAP).
+   Built in JS through [data-vine] anchors; tip glows; nodes pop as it passes.
+   ========================================================================== */
+#vine{position:absolute;top:0;left:0;width:100%;z-index:1;pointer-events:none;overflow:visible}
+#vine svg{display:block;overflow:visible}
+#vine .trail{fill:none;stroke-width:3;stroke-linecap:round;opacity:.95}
+#vine .ghost{fill:none;stroke-width:3;stroke-linecap:round;opacity:.14}
+#vineTip{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;z-index:2;pointer-events:none;
+  background:radial-gradient(circle at 40% 36%,#FFDE9E,#F2B33D 55%,#E84116 100%);
+  box-shadow:0 0 18px rgba(242,179,61,.9),0 0 44px rgba(232,65,22,.5)}
+.vine-node{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50% 50% 50% 4px;z-index:2;pointer-events:none;
+  background:var(--nc,#F2B33D);box-shadow:0 0 0 3px color-mix(in oklab,var(--nc,#F2B33D) 30%,transparent);
+  transform:rotate(45deg) scale(0);transition:transform .5s var(--ease)}
+.vine-node.on{transform:rotate(45deg) scale(1)}
+
+/* ---------- sticky header (cream, always) ----------------------------------- */
+header.nav{position:fixed;top:6px;left:0;right:0;z-index:210;transition:box-shadow .35s,background .35s}
+body.scrolled header.nav{background:rgba(250,244,234,.92);backdrop-filter:blur(10px);
+  box-shadow:0 1px 0 rgba(21,21,21,.14)}
+.nav-row{display:flex;align-items:center;gap:1rem;padding-block:.8rem}
+.brand img{height:30px;width:auto}
+.brand{display:inline-flex;align-items:center;padding:.35rem .5rem;background:rgba(255,249,240,.92);border-radius:10px}
+.nav-links{display:flex;align-items:center;gap:1.15rem;margin-left:auto}
+.nav-links a:not(.btn){font-family:var(--mono-font);font-size:.78rem;font-weight:500;letter-spacing:.03em;
+  text-transform:uppercase;color:var(--ink);opacity:.85;transition:opacity .2s,color .2s}
+.nav-links a:not(.btn):hover{opacity:1;color:var(--orange)}
+.nav-links .btn{padding:.7em 1.25em}
+@media (max-width:1080px){.nav-links a:not(.btn){display:none}}
+
+/* ---------- persistent action rail ------------------------------------------ */
+.rail{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:205;
+  display:flex;flex-direction:column;gap:.5rem}
+.rail a{font-family:var(--mono-font);font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+  padding:.62em 1em;border-radius:999px;background:rgba(255,249,240,.94);border:1.5px solid rgba(21,21,21,.3);
+  color:var(--ink);backdrop-filter:blur(8px);text-align:center;transition:all .2s var(--ease)}
+.rail a:hover{border-color:var(--orange);color:var(--orange);transform:translateX(-3px)}
+.rail a.hot{background:var(--orange);border-color:var(--orange);color:#FFF6ED}
+.rail a.hot:hover{color:#FFF6ED;box-shadow:0 6px 20px rgba(232,65,22,.5)}
+@media (max-width:900px){
+  .rail{top:auto;right:0;left:0;bottom:0;transform:none;flex-direction:row;justify-content:center;
+    gap:.4rem;padding:.55rem .6rem calc(.55rem + env(safe-area-inset-bottom));
+    background:rgba(250,244,234,.94);backdrop-filter:blur(12px);border-top:1px solid rgba(21,21,21,.14)}
+  .rail a{flex:1;max-width:170px;padding:.75em .5em;transform:none}
+  .rail a:hover{transform:none}
+  body{padding-bottom:64px}
+}
+
+/* ---------- scenes & chapter markers ----------------------------------------- */
+.scene{position:relative;z-index:2;padding-block:clamp(100px,15vh,170px)}
+.chapter{display:flex;align-items:baseline;gap:1.1rem;flex-wrap:wrap;margin-bottom:clamp(28px,4vh,48px)}
+.chapter .es{font-family:var(--script-font);font-size:clamp(2.4rem,1.8rem + 2.6vw,4rem);color:var(--orange)}
+.chapter .sep{flex:0 0 64px;height:2px;background:var(--pride);align-self:center;border-radius:2px}
+.chapter .en{font-family:var(--mono-font);font-size:var(--label);letter-spacing:.14em;text-transform:uppercase;opacity:.82}
+.dk .chapter .es{color:var(--gold)}
+/* depth/height marker on the growing line */
+.depth{font-family:var(--mono-font);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;opacity:.6;margin-left:auto}
+
+/* ---------- scroll reveals ---------------------------------------------------- */
+@media (prefers-reduced-motion:no-preference){
+  [data-reveal]{opacity:0;transform:translateY(26px);
+    transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+  [data-reveal].in{opacity:1;transform:none}
+  body.gentle [data-reveal]{transform:translateY(10px)}
+  /* botanical flourishes draw in with their section (pathLength=1 trick) */
+  .flourish path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s var(--ease) var(--d,0s)}
+  [data-reveal].in .flourish path,.flourish.in path{stroke-dashoffset:0}
+}
+
+/* ---------- organic image masks (never a box) --------------------------------- */
+.ph{position:relative;overflow:hidden}
+.ph image-slot,.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph::after{content:"";position:absolute;inset:0;pointer-events:none}
+.ph-soil::after{content:none}
+.ph-warm::after{content:none}
+.ph-day::after{content:none}
+.ph .tone{position:absolute;left:12px;bottom:10px;z-index:3;font-family:var(--mono-font);font-size:.66rem;
+  letter-spacing:.05em;color:rgba(255,249,240,.85);background:rgba(21,21,21,.55);padding:.3em .7em;border-radius:999px;pointer-events:none}
+.m-seed{border-radius:52% 48% 60% 40% / 74% 68% 32% 26%}
+.m-leaf{border-radius:4px 62% 4px 62%}
+.m-knot{border-radius:44% 56% 52% 48% / 56% 44% 56% 44%}
+.m-arch{border-radius:46% 46% 14px 14px / 30% 30% 14px 14px}
+
+/* ---------- annotations (build handoff — toggle in Tweaks) --------------------- */
+body.show-annos [data-anno]{outline:1.5px dashed rgba(94,47,142,.65);outline-offset:-1px;position:relative}
+body.show-annos [data-anno]::before{content:attr(data-anno);position:absolute;top:0;left:0;z-index:90;
+  font:600 10px/1.4 var(--mono-font);background:rgba(94,47,142,.94);color:#fff;
+  padding:3px 9px;border-radius:0 0 10px 0;max-width:min(380px,92%);pointer-events:none;
+  white-space:normal;text-transform:none;letter-spacing:0}
+body.show-annos [data-mod]{outline:2px solid rgba(242,179,61,.95);outline-offset:-2px;position:relative}
+body.show-annos [data-mod]::after{content:"MODULAR · " attr(data-mod);position:absolute;bottom:0;right:0;z-index:91;
+  font:700 10px/1.4 var(--mono-font);background:var(--gold);color:var(--ink);
+  padding:3px 9px;border-radius:10px 0 0 0;max-width:min(360px,92%);pointer-events:none;
+  white-space:normal;text-transform:none;letter-spacing:0}
+
+/* ---------- reduced motion: fully-grown static illustration -------------------- */
+body.static #strata .layer{display:none}
+body.static{background:var(--cream)}
+body.static .band-topsoil{background:linear-gradient(180deg,#F1DDBB,#7A4E33)}
+body.static .band-deepsoil{background:linear-gradient(180deg,#4A2E1E,#151515 60%,#1D1128)}
+body.static .band-trunk{background:linear-gradient(180deg,#3A2418,#E3C093 46%,#FAF4EA)}
+body.static .band-canopy{background:var(--cream)}
+body.static .band-dusk{background:linear-gradient(180deg,#F3EBDC,#4A2570 62%,#2B1640)}
+body.static #vineTip{display:none}

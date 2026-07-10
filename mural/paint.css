@@ -1,0 +1,180 @@
+/* ============================================================================
+   CONTIGO FUND · EL MURAL — paint.css
+   Paint-native primitives. Ragged edges come from shared SVG displacement
+   filters (#roughS/#roughM/#roughL defined inline in the HTML) applied to
+   SIMPLE shapes — Elementor mapping: brush-stroke alpha masks as global
+   Classes; reveals as V4 Interactions (While scrolling / Scroll into view).
+   ========================================================================== */
+
+/* rough paint edges — apply to flat shapes only (cheap, rasterized once) */
+.rough-s{filter:url(#roughS)}
+.rough-m{filter:url(#roughM)}
+.rough-l{filter:url(#roughL)}
+
+/* ------------------------------------------------------------ BRUSH STROKE
+   A single stroke of paint: flat div + rough filter + skew. */
+.stroke{
+  display:block;height:1em;background:var(--orange);
+  transform:skewX(-8deg);border-radius:2px;
+}
+
+/* ----------------------------------------------------------- PAINT WIPES
+   .pw = wrapper whose clip-path animates — the brush-front.
+   Elementor: “Custom Interaction — While scrolling / Scroll into view:
+   mask-position 0%→100% (brush reveal)”. JS adds .on */
+.pw{clip-path:inset(-3% 103% -3% -3%);transition:clip-path 1s var(--ease-brush)}
+.pw.on{clip-path:inset(-3% -3% -3% -3%)}
+.pw.pw-up{clip-path:inset(103% -3% -3% -3%)}
+.pw.pw-up.on{clip-path:inset(-3% -3% -3% -3%)}
+.pw.pw-rt{clip-path:inset(-3% -3% -3% 103%)}
+.pw.pw-rt.on{clip-path:inset(-3% -3% -3% -3%)}
+.pw.slow{transition-duration:1.5s}
+
+/* ----------------------------------------------------------- ROLLER FILLS
+   Section-arrival color sweeps. .roller carries the band; JS adds .on.
+   Elementor: Custom Interaction — Scale X 0→1, transform-origin left. */
+.roller{position:relative;isolation:isolate}
+.roller::before{
+  content:"";position:absolute;inset:0;z-index:-1;background:var(--roller-c,var(--sand));
+  transform:scaleX(0);transform-origin:left center;
+  transition:transform .9s var(--ease-brush);
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,transparent 2px 7px);
+}
+.roller.on::before{transform:scaleX(1)}
+
+/* -------------------------------------------------------------- STENCILS
+   Stamp-ins: scale+opacity snap.
+   Elementor: Interaction stack — Scale 1.2→1 + Fade, Back Out easing. */
+[data-stamp]{opacity:0;transform:scale(1.18)}
+[data-stamp].on{
+  opacity:1;transform:scale(1);
+  transition:opacity .32s ease-out,transform .38s var(--ease-back);
+  transition-delay:var(--d,0s);
+}
+
+/* -------------------------------------------------------------- REVEALS  */
+.reveal{opacity:0;transform:translateY(22px)}
+.reveal.on{opacity:1;transform:none;transition:opacity .7s ease,transform .7s var(--ease-brush);transition-delay:var(--d,0s)}
+
+/* ----------------------------------------------------- WHEAT-PASTE POSTER
+   Paper slapped on the wall. Torn edge via rough filter on the sheet.
+   Elementor: “Interaction stack — Slide In + Custom rotate −3°→0°, Back Out
+   (poster settle)”; each poster = Component `poster-card` (exposed:
+   headline / image / status / link) fed by an Atomic Loop query. */
+.poster{
+  position:relative;background:var(--paper);color:var(--ink);
+  padding:1.1rem 1.1rem 1.25rem;text-decoration:none;display:flex;flex-direction:column;gap:.6rem;
+  box-shadow:0 14px 18px rgba(21,21,21,.18);
+  transform:rotate(var(--tilt,-1.2deg));
+}
+.poster::before{ /* paste sheen */
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(120% 60% at 30% 0%,rgba(21,21,21,.05),transparent 55%),
+    linear-gradient(160deg,rgba(255,255,255,.5),transparent 35%);
+  mix-blend-mode:soft-light;
+}
+.poster .tape{
+  position:absolute;top:-9px;left:50%;width:86px;height:22px;
+  transform:translateX(-50%) rotate(var(--tr,-2deg));
+  background:rgba(247,230,201,.85);border-left:1px dashed rgba(21,21,21,.15);border-right:1px dashed rgba(21,21,21,.15);
+  box-shadow:0 2px 4px rgba(21,21,21,.12);
+}
+.poster .ph{aspect-ratio:16/10;overflow:hidden;background:var(--sand)}
+.poster .ph img{width:100%;height:100%;object-fit:cover;filter:saturate(1.12) contrast(1.05)}
+.poster h3,.poster h4{font-weight:800;font-stretch:108%;line-height:1.12;font-size:1.06rem;text-wrap:balance}
+.poster .meta{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(21,21,21,.62);display:flex;gap:.9em;flex-wrap:wrap}
+.poster .chip{
+  align-self:flex-start;font-family:var(--f-mono);font-size:.68rem;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;padding:.35em .8em;color:var(--cream);
+  background:var(--teal);border-radius:2px;transform:rotate(-1deg);
+}
+.poster .chip.hot{background:var(--orange)}
+.poster .chip.gold{background:var(--gold);color:var(--ink)}
+a.poster{transition:transform .25s var(--ease-back)}
+a.poster:hover{transform:rotate(0deg) translateY(-4px)}
+/* slap-in state (JS adds .on) */
+[data-slap]{opacity:0;transform:translateY(-30px) rotate(calc(var(--tilt,-1.2deg) - 5deg)) scale(1.05)}
+[data-slap].on{
+  opacity:1;transform:rotate(var(--tilt,-1.2deg)) translateY(0) scale(1);
+  transition:opacity .28s ease-out,transform .55s var(--ease-back);
+  transition-delay:var(--d,0s);
+}
+[data-slap].on:hover{transform:rotate(0deg) translateY(-4px)}
+
+/* ------------------------------------------------------------------ DRIPS
+   Run briefly after a fill completes. scaleY 0→1 from top. */
+.drips{position:absolute;display:flex;gap:14px;pointer-events:none}
+.drips i{
+  display:block;width:5px;height:var(--h,42px);background:var(--dc,var(--orange));
+  border-radius:0 0 4px 4px;transform:scaleY(0);transform-origin:top;
+  position:relative;
+}
+.drips i::after{content:"";position:absolute;bottom:-4px;left:-1.5px;width:8px;height:8px;border-radius:50%;background:inherit}
+.drips.on i{transform:scaleY(1);transition:transform 1.1s cubic-bezier(.5,0,.8,.4);transition-delay:var(--d,0s)}
+.drips i:nth-child(2){--h:26px;--d:.15s;opacity:.9}
+.drips i:nth-child(3){--h:58px;--d:.05s;opacity:.95}
+
+/* ------------------------------------------------------------ PAINTED SUN
+   Radiating rays — repeating-conic gradient, masked to a ring. */
+.rays{
+  position:absolute;aspect-ratio:1;border-radius:50%;pointer-events:none;
+  background:repeating-conic-gradient(var(--rayc,var(--gold)) 0 4deg,transparent 4deg 14deg);
+  -webkit-mask:radial-gradient(circle,transparent 34%,#000 35%,#000 62%,transparent 63%);
+  mask:radial-gradient(circle,transparent 34%,#000 35%,#000 62%,transparent 63%);
+  opacity:0;transform:scale(.6);
+}
+.rays.on{opacity:var(--rayo,.5);transform:scale(1);transition:opacity .9s ease,transform 1.2s var(--ease-back)}
+
+/* --------------------------------------------------------- PAINTED MARKS
+   Simple SVG squiggles (arrows, underlines) — stroke-dashoffset draw-in.
+   Elementor: GSAP ScrollTrigger — stroke-dashoffset scrub (beyond native). */
+.mark path{fill:none;stroke:var(--mc,var(--orange));stroke-width:6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.mark.on path{stroke-dashoffset:0;transition:stroke-dashoffset .9s var(--ease-brush) var(--d,0s)}
+
+/* -------------------------------------------------------- PAINTED PHOTOS
+   Imagery painted INTO the wall — no boxes. Brush-edge via rough filter,
+   posterized warmth, multiply kiss so plaster shows through. */
+.painted{
+  position:relative;overflow:visible;
+  filter:drop-shadow(0 18px 26px rgba(21,21,21,.16));
+}
+.painted img,.painted image-slot{width:100%;height:100%;object-fit:cover;display:block}
+.painted img{filter:saturate(1.12) contrast(1.05)}
+.painted::after{display:none}
+.painted .underdab{ /* offset under-stroke of raw color behind the image */
+  content:"";position:absolute;inset:auto;z-index:-1;pointer-events:none;
+  background:var(--dab,var(--teal));opacity:.9;
+}
+
+/* ------------------------------------------------------- PAPEL PICADO
+   Stenciled banner silhouettes along passage tops — simple repeated flags. */
+.picado{
+  height:26px;display:flex;gap:10px;justify-content:center;overflow:hidden;pointer-events:none;
+}
+.picado i{
+  flex:0 0 34px;background:var(--pc,var(--teal));opacity:.5;
+  clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%);
+  -webkit-mask:radial-gradient(circle 4px at 50% 34%,transparent 96%,#000),radial-gradient(circle 3px at 30% 62%,transparent 96%,#000),radial-gradient(circle 3px at 70% 62%,transparent 96%,#000);
+  -webkit-mask-composite:source-in;
+  mask:radial-gradient(circle 4px at 50% 34%,transparent 96%,#000),radial-gradient(circle 3px at 30% 62%,transparent 96%,#000),radial-gradient(circle 3px at 70% 62%,transparent 96%,#000);
+  mask-composite:intersect;
+}
+.picado i:nth-child(3n){--pc:var(--coral)}
+.picado i:nth-child(4n){--pc:var(--gold)}
+.picado i:nth-child(5n){--pc:var(--purple)}
+
+/* -------------------------------------------------------- CHAPTER MARKER
+   Each passage opens with a painted chapter marker: script Spanish word,
+   stencil English, rays behind. */
+.chapter{position:relative;display:grid;justify-items:center;text-align:center;padding-top:1rem}
+.chapter .rays{width:min(340px,60vw);top:-40%;left:50%;translate:-50% 0;z-index:-1}
+.chapter .es{font-family:var(--f-script);font-size:clamp(3rem,7vw,5rem);color:var(--ck,var(--orange));rotate:-3deg}
+.chapter .en{margin-top:.5rem;font-family:var(--f-mono);font-weight:600;font-size:.8rem;letter-spacing:.34em;text-transform:uppercase;opacity:.75}
+.chapter .pillar-line{margin-top:1.1rem;max-width:52ch;font-size:clamp(1.02rem,1.4vw,1.18rem);line-height:1.55;text-wrap:pretty}
+
+/* rainbow gradient stripe — the logo underline as painted device */
+.rainbow{
+  height:6px;border-radius:3px;filter:url(#roughS);
+  background:linear-gradient(90deg,#D9414E,#E88C3A,#E7C34F,#3E9B67,#2E7FA3,#7C5AA6);
+}

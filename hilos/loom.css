@@ -1,0 +1,237 @@
+/* ============================================================================
+   CONTIGO FUND · HILOS — loom.css
+   The base cloth + chrome: linen, selvage, nav, action rail, woven-label
+   buttons, golden thread, annotation layer, type system.
+   Elementor 4.2 mapping: custom properties = registered Variables;
+   .stitchline / .tag / .patch etc. = global Classes.
+   ========================================================================== */
+
+:root{
+  /* — the thread basket (Elementor Variables) — */
+  --cream:#FAF4EA;
+  --ink:#151515;
+  --orange:#E84116;
+  --teal:#198087;
+  --purple:#5E2F8E;
+  --gold:#F2B33D;
+  --coral:#E6684A;
+  --sand:#F7E6C9;
+  --linen:#F8F1E3;
+  --night:#1B1713;
+  --dusk:#2A1846;
+  --paper:#FCF8F0;
+  --f-sans:"Archivo",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --f-script:"Kaushan Script",cursive;
+  --wrap:1180px;
+  --nav-h:64px;
+  --ease-back:cubic-bezier(.34,1.56,.5,1);
+  --ease-weave:cubic-bezier(.65,.02,.25,1);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html,body{background:var(--cream)}
+body{
+  font-family:var(--f-sans);color:var(--ink);
+  font-size:17px;line-height:1.55;overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+::selection{background:var(--gold);color:var(--ink)}
+
+/* ---------------------------------------------------------------- THE LOOM
+   Continuous linen behind everything — crisp woven crosshatch, no blur,
+   no displacement. Fixed layer; passages tint over it. */
+#loom{position:fixed;inset:0;z-index:-2;background:var(--cream);pointer-events:none}
+#loom .weave{
+  position:absolute;inset:0;opacity:.5;
+  background:
+    repeating-linear-gradient(0deg,rgba(21,21,21,.022) 0 1px,transparent 1px 5px),
+    repeating-linear-gradient(90deg,rgba(21,21,21,.022) 0 1px,transparent 1px 5px),
+    repeating-linear-gradient(0deg,transparent 0 40px,rgba(255,255,255,.06) 40px 41px),
+    repeating-linear-gradient(90deg,transparent 0 40px,rgba(21,21,21,.012) 40px 41px);
+}
+#loom .warmth{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(56vw 44vh at 14% 12%,rgba(242,179,61,.06),transparent 62%),
+    radial-gradient(48vw 40vh at 88% 40%,rgba(25,128,135,.05),transparent 60%),
+    radial-gradient(60vw 42vh at 46% 92%,rgba(230,104,74,.045),transparent 64%);
+}
+
+/* -------------------------------------------------------------- SELVAGE
+   The rainbow logo underline woven as a fine gradient selvage running the
+   page's left edge (fixed) + signature tricolor banner flush to the top. */
+#selvage{
+  position:fixed;top:0;bottom:0;left:0;width:5px;z-index:59;pointer-events:none;
+  background:linear-gradient(180deg,#D9414E,#E88C3A,#E7C34F,#3E9B67,#2E7FA3,#7C5AA6,#D9414E);
+  background-size:100% 900px;
+}
+.tricolor{position:fixed;top:0;left:0;right:0;height:8px;z-index:60;display:flex;pointer-events:none}
+.tricolor span{flex:1;display:block}
+.tricolor span:nth-child(1){background:var(--orange)}
+.tricolor span:nth-child(2){background:var(--teal)}
+.tricolor span:nth-child(3){background:var(--purple)}
+
+/* ------------------------------------------------------------------ TYPE */
+.wrap{width:min(var(--wrap),100% - 3rem);margin-inline:auto}
+.script{font-family:var(--f-script);font-weight:400;line-height:1.15}
+.mono{font-family:var(--f-mono)}
+.eyebrow{
+  font-family:var(--f-mono);font-size:.74rem;font-weight:600;letter-spacing:.22em;
+  text-transform:uppercase;display:inline-flex;align-items:center;gap:.7em;
+}
+.eyebrow::before{content:"";width:2.4em;height:0;border-top:3px dashed currentColor;opacity:.85}
+.title-cloth{
+  font-weight:900;font-stretch:118%;text-transform:uppercase;
+  font-size:clamp(2.3rem,5.6vw,4.2rem);line-height:.96;letter-spacing:-.005em;text-wrap:balance;
+}
+.title-2{font-weight:800;font-stretch:110%;font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.1;text-wrap:balance}
+.body-lg{font-size:clamp(1.06rem,1.5vw,1.3rem);line-height:1.6;text-wrap:pretty}
+.body-md{font-size:1rem;line-height:1.62;text-wrap:pretty}
+
+/* running-stitch underline (global Class) */
+.stitchline{position:relative;padding-bottom:.18em}
+.stitchline::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:0;
+  border-bottom:3px dashed var(--slc,var(--gold));
+}
+
+/* --------------------------------------------------------------- BUTTONS
+   Woven-label CTAs — fabric care-tag: solid weave + stitched inset border. */
+.tag-btn{
+  display:inline-flex;align-items:center;gap:.55em;position:relative;
+  font-family:var(--f-sans);font-weight:800;font-stretch:106%;
+  text-transform:uppercase;letter-spacing:.09em;font-size:.92rem;
+  padding:.9em 1.5em;text-decoration:none;cursor:pointer;border:0;
+  color:var(--cream);background:var(--orange);border-radius:2px;
+  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px);
+  box-shadow:0 3px 0 rgba(21,21,21,.22),0 12px 22px -12px rgba(232,65,22,.5);
+  transition:transform .18s var(--ease-back),box-shadow .18s ease;
+}
+.tag-btn::before{ /* stitched inset border */
+  content:"";position:absolute;inset:4px;border:1.5px dashed rgba(250,244,234,.65);
+  border-radius:1px;pointer-events:none;
+}
+.tag-btn:hover{transform:translateY(-2px) rotate(-.4deg)}
+.tag-btn:active{transform:translateY(0) scale(.985)}
+.tag-btn.teal{background:var(--teal);box-shadow:0 3px 0 rgba(21,21,21,.22),0 12px 22px -12px rgba(25,128,135,.5)}
+.tag-btn.ghost{
+  background:transparent;color:var(--ink);box-shadow:none;
+  border:2px solid var(--ink);
+}
+.tag-btn.ghost::before{inset:3px;border-color:rgba(21,21,21,.35)}
+.tag-btn.ghost:hover{background:var(--ink);color:var(--cream)}
+.tag-btn.ghost:hover::before{border-color:rgba(250,244,234,.5)}
+.on-dark .tag-btn.ghost{color:var(--cream);border-color:var(--cream)}
+.on-dark .tag-btn.ghost::before{border-color:rgba(250,244,234,.4)}
+.on-dark .tag-btn.ghost:hover{background:var(--cream);color:var(--ink)}
+.tag-btn .arr{font-family:var(--f-script);font-size:1.15em;letter-spacing:0;text-transform:none}
+.tag-btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+
+/* ------------------------------------------------------------------- NAV */
+.nav{
+  position:sticky;top:0;z-index:50;padding-top:8px;
+  background:color-mix(in oklab,var(--cream) 96%,transparent);
+  border-bottom:1px solid rgba(21,21,21,.1);
+}
+.nav-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:var(--nav-h)}
+.brand img{height:40px;width:auto}
+.nav-links{display:flex;align-items:center;gap:1.3rem}
+.nav-links a:not(.tag-btn){
+  font-weight:600;font-size:.86rem;text-decoration:none;color:var(--ink);
+  position:relative;padding:.35em 0;white-space:nowrap;
+}
+.nav-links a:not(.tag-btn)::after{ /* running-stitch underline */
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:0;
+  border-bottom:3px dashed var(--teal);
+  transform:scaleX(0);transform-origin:left;transition:transform .28s var(--ease-weave);
+}
+.nav-links a:not(.tag-btn):hover::after,.nav-links a:not(.tag-btn)[aria-current="true"]::after{transform:scaleX(1)}
+.nav .tag-btn{font-size:.78rem;padding:.7em 1.2em}
+@media (max-width:1080px){
+  .nav-links a:not(.tag-btn){display:none}
+  .nav-links .tag-btn{display:inline-flex}
+}
+
+/* ------------------------------------------------------------ ACTION RAIL */
+.rail{
+  position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:48;
+  display:flex;flex-direction:column;gap:6px;padding:6px;
+}
+.rail a{
+  writing-mode:vertical-rl;text-orientation:mixed;position:relative;
+  font-family:var(--f-mono);font-weight:600;font-size:.72rem;letter-spacing:.14em;
+  text-transform:uppercase;text-decoration:none;color:var(--cream);
+  background:var(--ink);padding:1em .6em;border-radius:4px 2px 2px 4px;
+  box-shadow:-4px 4px 12px -6px rgba(21,21,21,.4);
+  transition:transform .2s var(--ease-back),background .2s;
+}
+.rail a::before{content:"";position:absolute;inset:3px;border:1px dashed rgba(250,244,234,.4);border-radius:2px}
+.rail a:hover{transform:translateX(-4px)}
+.rail a.hot{background:var(--orange)}
+.rail a:nth-child(2):hover{background:var(--teal)}
+.rail a:nth-child(3):hover{background:var(--purple)}
+.rail a:nth-child(4):hover{background:var(--teal)}
+@media (max-width:900px){
+  .rail{
+    top:auto;right:0;bottom:0;left:0;transform:none;
+    flex-direction:row;background:var(--ink);padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+    justify-content:space-between;gap:8px;
+  }
+  .rail a{writing-mode:horizontal-tb;flex:1;text-align:center;padding:.8em .4em;border-radius:4px;box-shadow:none}
+  body{padding-bottom:58px}
+}
+
+/* ---------------------------------------------------------- GOLDEN THREAD
+   One SVG path from the first stitch to the unfinished edge — never breaks.
+   Elementor: GSAP ScrollTrigger — stroke-dashoffset scrub (beyond native). */
+#hilo{position:absolute;top:0;left:0;width:100%;z-index:1;pointer-events:none}
+#hilo path{fill:none;stroke:var(--gold);stroke-width:3;opacity:.95}
+#hilo .needle{fill:var(--ink);stroke:var(--gold);stroke-width:1.5}
+@media (max-width:900px){#hilo{display:none}}
+
+/* ------------------------------------------------------------ ANNOTATIONS
+   Build-handoff layer (Tweaks → body.show-annos).
+   NOTE: :where() keeps specificity at 0 so positioned elements keep their
+   own position values. */
+:where([data-anno],[data-mod]){position:relative}
+body.show-annos [data-anno]::after,body.show-annos [data-mod]::before{
+  position:absolute;z-index:41;left:0;top:0;max-width:34ch;
+  font-family:var(--f-mono);font-size:10.5px;line-height:1.45;font-weight:500;
+  letter-spacing:0;text-transform:none;white-space:normal;text-align:left;
+  padding:.5em .7em;pointer-events:none;border-radius:2px;
+  box-shadow:0 6px 18px -8px rgba(21,21,21,.5);
+}
+body.show-annos [data-anno]::after{
+  content:attr(data-anno);
+  background:var(--ink);color:#9EE7DC;border-left:3px solid var(--teal);
+  transform:translateY(-30%);
+}
+body.show-annos [data-mod]::before{
+  content:"⟳ MODULAR — " attr(data-mod);
+  background:var(--purple);color:#F3E9FF;border-left:3px solid var(--gold);
+  transform:translateY(-110%);
+}
+body.show-annos [data-anno]{outline:1.5px dashed rgba(25,128,135,.75);outline-offset:3px}
+body.show-annos [data-mod]{outline:1.5px dashed rgba(94,47,142,.8);outline-offset:5px}
+
+.skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--ink);color:var(--cream);padding:.8em 1.2em;font-weight:700}
+.skip:focus{left:12px;top:12px}
+
+/* ------------------------------------------------- TWEAK VARIANTS */
+body.gentle .sway{animation:none}
+body.gentle .wv,body.gentle .wv.slow{transition-duration:.5s}
+body.gentle [data-stitchon]{transform:none}
+body.soft-cloth #loom .weave{opacity:.25}
+body.soft-cloth #loom .warmth{opacity:.6}
+
+/* ------------------------------------------------- REDUCED MOTION
+   Fallback: the fully woven cloth as static artwork. */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s !important;animation-delay:0s !important;transition-duration:.001s !important}
+  .wv,.reveal,[data-stitchon],.sway{opacity:1 !important;transform:none !important;clip-path:none !important}
+}
