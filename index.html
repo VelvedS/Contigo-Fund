@@ -29,8 +29,11 @@
     background:#fff;border:1px solid #e8ddcc;padding:22px 26px;text-decoration:none;color:var(--ink)}
   .card:hover{border-color:var(--orange);color:var(--ink)}
   .num{font-family:"Kaushan Script",cursive;font-size:30px;color:var(--teal);width:44px}
-  .card:nth-child(2) .num{color:var(--orange)}
-  .card:nth-child(3) .num{color:var(--purple)}
+  .card.motion{border:2px solid var(--orange);background:linear-gradient(110deg,#fff 0 68%,var(--sand) 100%)}
+  .card.motion .num{color:var(--orange)}
+  .card.raices .num{color:var(--teal)}
+  .card.mural .num{color:var(--orange)}
+  .card.hilos .num{color:var(--purple)}
   .card h2{font-size:20px;font-weight:750}
   .card small{display:block;margin-top:4px;font-size:14px;color:#6b675f;font-weight:400}
   .go{font-weight:700;color:var(--orange)}
@@ -42,19 +45,24 @@
 <main>
   <span class="script">Contigo</span>
   <h1>Homepage design directions</h1>
-  <p class="lede">Three high-fidelity design references for the Contigo Fund homepage. Same content and brand system — three different visual metaphors. See README.md for full handoff documentation.</p>
+  <p class="lede">Three high-fidelity homepage directions plus a full-screen comparison of the bold entry-animation concepts. Same content and brand system — distinct visual metaphors. See README.md for full handoff documentation.</p>
   <div class="list">
-    <a class="card" href="home-1.html">
+    <a class="card motion" href="contigo-entry-animations-v3.html">
+      <span class="num">✦</span>
+      <span><h2>Entry animations — bold third pass</h2><small>Raíces opens · Juntos weaves · Amanecer erupts</small></span>
+      <span class="go">View →</span>
+    </a>
+    <a class="card raices" href="home-1.html">
       <span class="num">1</span>
       <span><h2>Raíces — the root system</h2><small>A living vine grows down the page, from seed to canopy</small></span>
       <span class="go">View →</span>
     </a>
-    <a class="card" href="home-2.html">
+    <a class="card mural" href="home-2.html">
       <span class="num">2</span>
       <span><h2>Mural — the painted wall</h2><small>Brush-masked photos and a chalk line drawn across plaster</small></span>
       <span class="go">View →</span>
     </a>
-    <a class="card" href="home-3.html">
+    <a class="card hilos" href="home-3.html">
       <span class="num">3</span>
       <span><h2>Hilos — the woven cloth</h2><small>Photo patches stitched to a loom, joined by a golden thread</small></span>
       <span class="go">View →</span>

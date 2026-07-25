@@ -1,7 +1,7 @@
 # Handoff: Contigo Fund — Homepage (3 design directions)
 
 ## Overview
-Three complete, high-fidelity homepage designs for **Contigo Fund**, a participatory philanthropy and mobilizing fund building long-term LGBTQ+ / Latinx community power across Central Florida. All three share the same content architecture, brand palette, and photography; each expresses a different visual metaphor:
+Three complete, high-fidelity homepage designs for **Contigo Fund**, a participatory philanthropy and mobilizing fund building long-term LGBTQ+ / Latinx community power across Central Florida. The package also includes a self-contained comparison of three full-screen site-entry animations. All directions share the same content architecture, brand palette, and photography; each expresses a different visual metaphor:
 
 | Page | Direction | Metaphor |
 |---|---|---|
@@ -10,6 +10,15 @@ Three complete, high-fidelity homepage designs for **Contigo Fund**, a participa
 | `home-3.html` | **Hilos** | A woven arpillera / quilt — photo patches stitched to a loom, joined by a golden thread |
 
 `index.html` is a simple chooser page linking to all three — it makes the repo deploy cleanly to Vercel with a sensible root URL.
+
+## Entry animations — bold third pass
+`contigo-entry-animations-v3.html` compares three polished entry moments in one portable file:
+
+- **Raíces** — a monumental rooted tree physically parts to reveal the community and the homepage.
+- **Juntos** — thick color bands weave into a shared textile, then open into the Contigo mark.
+- **Amanecer** — a layered sun erupts through color fields before flooding the page with warm light.
+
+The file embeds the official high-resolution logo derived from the supplied EPS and three selected community photographs. It includes replay, concept switching, Skip/Escape behavior, session-first playback, reduced-motion handling, and a concise homepage reveal.
 
 ## About the Design Files
 These files are **design references created in HTML** — working prototypes that show intended look, motion, and behavior. They deploy fine as-is as a static site (that is what this package is set up for), but if you are implementing the final production site in another environment (WordPress/Elementor, Next.js, etc.), treat them as the spec to recreate using that environment's patterns. Inline `data-anno` / `data-mod` attributes throughout the HTML annotate how each element maps to an Elementor build (variables, interactions, loops, components) — they are inert metadata and safe to strip.
@@ -22,7 +31,7 @@ This folder is a self-contained static site — no build step.
 
 1. Push this folder as the repo root (or set it as Vercel's Root Directory).
 2. Vercel: **Framework preset = Other**, no build command, output directory = root.
-3. Done. Routes: `/` (chooser), `/home-1.html`, `/home-2.html`, `/home-3.html`.
+3. Done. Routes: `/` (chooser), `/contigo-entry-animations-v3.html`, `/home-1.html`, `/home-2.html`, `/home-3.html`.
 
 All images are local (`photos/`, per-direction `logo.png`); fonts load from Google Fonts (Archivo, IBM Plex Mono, Kaushan Script). There are no other external dependencies — the review-time tweaks panel (React/Babel) has been stripped from these copies.
 
@@ -100,6 +109,7 @@ Each page has a signature scroll-driven line drawn by JS (`raices/growth.js`, `m
 ## Files
 ```
 index.html            chooser / deploy root
+contigo-entry-animations-v3.html  self-contained entry-animation comparison
 home-1.html           Raíces direction
 home-2.html           Mural direction
 home-3.html           Hilos direction
