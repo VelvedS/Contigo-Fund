@@ -14,7 +14,7 @@ Three complete, high-fidelity homepage designs for **Contigo Fund**, a participa
 ## Entry animations — four-concept review
 `contigo-entry-animations-v3.html` compares four polished entry moments in one portable file:
 
-- **Raíces** — an abstract living line branches through flat color fields, then carries the official logo into the real site header. No literal tree or photography.
+- **Raíces** — oversized abstract growth rings sweep into a bold woodgrain composition, then open into the official logo. No literal tree, photography, slogan, or illustrative symbols.
 - **Juntos** — thick color bands weave into a shared textile, then open into the Contigo mark.
 - **Amanecer** — a layered sun erupts through color fields before flooding the page with warm light.
 - **Mosaico** — six color plates and three slices of one community photograph assemble into a shared image, then physically make room for the Contigo mark.

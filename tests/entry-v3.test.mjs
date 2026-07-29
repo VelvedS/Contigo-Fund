@@ -27,7 +27,7 @@ test("keeps every animation below six seconds", () => {
   const durations = Object.fromEntries(
     [...durationBlock.matchAll(/(raices|juntos|amanecer|mosaico):(\d+)/g)].map((match) => [match[1], Number(match[2])]),
   );
-  assert.deepEqual(durations, { raices: 4700, juntos: 5000, amanecer: 5100, mosaico: 5000 });
+  assert.deepEqual(durations, { raices: 4800, juntos: 5000, amanecer: 5100, mosaico: 5000 });
   for (const duration of Object.values(durations)) assert.ok(duration < 6000);
 });
 
@@ -58,7 +58,7 @@ test("is portable and keeps the logo optically clean", () => {
 });
 
 test("handles first visit, replay, skipping, switching, and reduced motion", () => {
-  assert.match(html, /const SESSION_KEY = "cf-entry:bold-v4"/);
+  assert.match(html, /const SESSION_KEY = "cf-entry:bold-v5"/);
   assert.match(html, /sessionStorage\.setItem/);
   assert.match(html, /prefers-reduced-motion: reduce/);
   assert.match(html, /site\.inert = true/);
@@ -71,15 +71,15 @@ test("handles first visit, replay, skipping, switching, and reduced motion", () 
   assert.doesNotMatch(html, /querySelectorAll\("\[data-concept\]"\)/);
 });
 
-test("keeps Raíces subtle and photography-free", () => {
+test("keeps Raíces abstract, photography-free, and slogan-free", () => {
   const raices = html.slice(html.indexOf('<div id="entry-raices"'), html.indexOf('<div id="entry-juntos"'));
-  assert.match(raices, /The Living Line/);
-  assert.match(raices, /raices-branch b4/);
-  assert.match(raices, /brand-logo raices-mark/);
-  assert.doesNotMatch(raices, /<svg|leaf-window|photo-|canopy|tree-wing|Rooted here\. Rising together\./);
+  assert.match(raices, /Growth Rings/);
+  assert.equal([...raices.matchAll(/class="growth-ring r\d"/g)].length, 6);
+  assert.match(raices, /brand-logo rings-mark/);
+  assert.doesNotMatch(raices, /<svg|photo-|canopy|tree-wing|branch|seed|slogan|The Living Line|Rooted here\. Rising together\./i);
 });
 
-test("preserves the approved Juntos and Amanecer concepts exactly", () => {
+test("preserves the approved Juntos, Amanecer, and Mosaico concepts exactly", () => {
   const digest = (value) => crypto.createHash("sha256").update(value).digest("hex");
   const between = (start, end) => {
     const startIndex = html.indexOf(start);
@@ -92,6 +92,8 @@ test("preserves the approved Juntos and Amanecer concepts exactly", () => {
   assert.equal(digest(between("    /* ================================================================\n       03 · AMANECER", "    /* ================================================================\n       04 · MOSAICO")), "8af142e606c5f3059e3596b40be59d13054ce045266ad0efefba6a6c0618b269");
   assert.equal(digest(between('  <div id="entry-juntos"', '  <div id="entry-amanecer"')), "7b732b57448d72047404da70baf3f8680fc4c081dd3268ca99f946df86471b69");
   assert.equal(digest(between('  <div id="entry-amanecer"', '  <div id="entry-mosaico"')), "41660a3b5ad89867dadf84272214b939ae86eeb9d729c03c117eca76505ac8af");
+  assert.equal(digest(between("    /* ================================================================\n       04 · MOSAICO", "    @media (max-width:1040px)")), "a44328bcca81b0e0638e61d6861bb94fc4e623d6cf1c5e885ed0fa43b3f138b9");
+  assert.equal(digest(between('  <div id="entry-mosaico"', '  <script>')), "ea22633602a286930601736378f03470f3ca44b77c6263515bc9d7f0558b696f");
 });
 
 test("keeps the compact revealed homepage keyboard-safe and free of dead anchors", () => {
