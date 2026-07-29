@@ -1,7 +1,7 @@
 # Handoff: Contigo Fund — Homepage (3 design directions)
 
 ## Overview
-Three complete, high-fidelity homepage designs for **Contigo Fund**, a participatory philanthropy and mobilizing fund building long-term LGBTQ+ / Latinx community power across Central Florida. The package also includes a self-contained comparison of three full-screen site-entry animations. All directions share the same content architecture, brand palette, and photography; each expresses a different visual metaphor:
+Three complete, high-fidelity homepage designs for **Contigo Fund**, a participatory philanthropy and mobilizing fund building long-term LGBTQ+ / Latinx community power across Central Florida. The package also includes a self-contained comparison of four full-screen site-entry animations. All directions share the same content architecture, brand palette, and photography; each expresses a different visual metaphor:
 
 | Page | Direction | Metaphor |
 |---|---|---|
@@ -11,12 +11,13 @@ Three complete, high-fidelity homepage designs for **Contigo Fund**, a participa
 
 `index.html` is a simple chooser page linking to all three — it makes the repo deploy cleanly to Vercel with a sensible root URL.
 
-## Entry animations — bold third pass
-`contigo-entry-animations-v3.html` compares three polished entry moments in one portable file:
+## Entry animations — four-concept review
+`contigo-entry-animations-v3.html` compares four polished entry moments in one portable file:
 
-- **Raíces** — a monumental rooted tree physically parts to reveal the community and the homepage.
+- **Raíces** — an abstract living line branches through flat color fields, then carries the official logo into the real site header. No literal tree or photography.
 - **Juntos** — thick color bands weave into a shared textile, then open into the Contigo mark.
 - **Amanecer** — a layered sun erupts through color fields before flooding the page with warm light.
+- **Mosaico** — six color plates and three slices of one community photograph assemble into a shared image, then physically make room for the Contigo mark.
 
 The file embeds the official high-resolution logo derived from the supplied EPS and three selected community photographs. It includes replay, concept switching, Skip/Escape behavior, session-first playback, reduced-motion handling, and a concise homepage reveal.
 
