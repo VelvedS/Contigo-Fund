@@ -1,0 +1,183 @@
+/* ============================================================
+   CONTIGO FUND — motion2-plus.css (v2)
+   ADDITIVE motion layer only. No layout, color, type or spacing
+   changes. Uses the individual transform properties
+   (translate / rotate / scale) so it composes with — never
+   overrides — the poster's existing transforms and hovers.
+   ============================================================ */
+:root{--mxv:0;--breath:0.5;--mxpx:0px;--mxpy:0px}
+
+@keyframes mxFloat{0%,100%{translate:0 0}50%{translate:var(--fx,0px) var(--fy,-14px)}}
+@keyframes mxFloatP{0%,100%{translate:calc(var(--mxpx) * var(--pf,.3)) calc(var(--mxpy) * var(--pf,.3))}50%{translate:calc(var(--mxpx) * var(--pf,.3) + var(--fx,0px)) calc(var(--mxpy) * var(--pf,.3) + var(--fy,-12px))}}
+@keyframes mxDrift{0%{translate:0 0;rotate:0deg}25%{translate:8px -12px;rotate:.7deg}50%{translate:-5px -17px;rotate:0deg}75%{translate:-9px 7px;rotate:-.7deg}100%{translate:0 0;rotate:0deg}}
+@keyframes mxBreathe{0%,100%{scale:1}50%{scale:1.02}}
+@keyframes mxBreatheBig{0%,100%{scale:1}50%{scale:1.04}}
+@keyframes mxSway{0%,100%{rotate:-1.2deg}50%{rotate:1.2deg}}
+@keyframes mxSwayTiny{0%,100%{rotate:-.5deg}50%{rotate:.5deg}}
+@keyframes mxSpinCW{to{rotate:360deg}}
+@keyframes mxSpinCCW{to{rotate:-360deg}}
+@keyframes mxGlow{0%,100%{opacity:.22;scale:.93}50%{opacity:.55;scale:1.07}}
+@keyframes mxTwinkle{0%,100%{opacity:.3;scale:.82}50%{opacity:1;scale:1.18}}
+@keyframes mxWord{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes mxArrow{0%,100%{translate:0 0}50%{translate:6px 0}}
+@keyframes mxGrainShift{0%{background-position:0 0}50%{background-position:120px -80px}100%{background-position:0 0}}
+@keyframes mxRayPulse{0%,100%{opacity:.55;scale:.94;rotate:-2deg}50%{opacity:1;scale:1.08;rotate:2deg}}
+
+/* living paper texture */
+.grain::after{animation:mxGrainShift 26s ease-in-out infinite}
+
+/* ---------- hero: added motion decor (sits behind existing content) ---------- */
+.hero{overflow:hidden}
+.hero > .wrap{position:relative;z-index:4}
+.mx-hero-decor{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.mx-ray-fan{position:absolute;left:66%;top:44%;translate:-50% -50%;width:min(1250px,125vw);aspect-ratio:1;background:repeating-conic-gradient(from 0deg,rgba(242,179,61,.055) 0deg 2.4deg,transparent 2.4deg 9.5deg);-webkit-mask-image:radial-gradient(circle,transparent 0 24%,#000 30% 42%,transparent 56%);mask-image:radial-gradient(circle,transparent 0 24%,#000 30% 42%,transparent 56%);animation:mxSpinCW 210s linear infinite}
+.mx-glow{position:absolute;left:68%;top:42%;translate:-50% -50%;width:min(920px,92vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(242,179,61,.16),rgba(232,65,22,.07) 50%,transparent 72%);animation:mxGlow 14s ease-in-out infinite}
+.mx-orbit{position:absolute;left:68%;top:44%;translate:-50% -50%;width:min(660px,74vw);aspect-ratio:1;border-radius:50%;border:2px dashed rgba(242,179,61,.16);animation:mxSpinCW 130s linear infinite}
+.mx-orbit--2{width:min(900px,96vw);border-color:rgba(230,104,74,.13);animation:mxSpinCCW 178s linear infinite}
+.mx-orbit--3{width:min(430px,54vw);border-style:solid;border-color:rgba(25,128,135,.16);animation:mxSpinCW 98s linear infinite}
+.mx-spark{position:absolute;left:50%;top:0;translate:-50% -50%;font-size:17px;line-height:1;color:#F2B33D;font-style:normal;opacity:.7;animation:mxTwinkle 5s ease-in-out infinite}
+.mx-spark:nth-child(2){left:100%;top:50%;color:#E6684A;animation-delay:1.2s}
+.mx-spark:nth-child(3){left:50%;top:100%;color:#198087;animation-delay:2.4s}
+.mx-spark:nth-child(4){left:0;top:50%;color:#5E2F8E;animation-delay:3.6s}
+.mx-conf{position:absolute;width:14px;height:14px;animation:mxDrift 18s ease-in-out infinite;opacity:.6}
+.mx-conf--o{background:#E84116;left:8%;top:26%;animation-duration:16s}
+.mx-conf--t{background:#198087;left:40%;top:14%;width:10px;height:10px;animation-duration:22s;animation-delay:-5s}
+.mx-conf--p{background:#5E2F8E;left:90%;top:70%;width:18px;height:6px;animation-duration:20s;animation-delay:-10s}
+.mx-conf--g{background:#F2B33D;border-radius:50%;left:20%;top:78%;width:11px;height:11px;animation-duration:24s;animation-delay:-15s}
+
+/* doodle ray marks: twinkling + slow sway everywhere they appear */
+.doodle{animation:mxRayPulse 9s ease-in-out infinite;transform-origin:50% 70%}
+.hero-rays{animation-duration:8s}
+.hero-rays-2{animation-duration:11s;animation-delay:-3s}
+.mission-rays{animation-duration:10s;animation-delay:-2s}
+.fanned-rays{animation-duration:12s;animation-delay:-5s}
+.impact-rays{animation-duration:9.5s;animation-delay:-4s}
+.spot-rays{animation-duration:11.5s;animation-delay:-6s}
+
+/* ---------- hero content ---------- */
+.hero-stack .h-line{display:block;animation:mxFloatP 9s ease-in-out infinite;--fy:-8px;--pf:.3}
+/* swapping word pair: per-letter rotate-in / rotate-out */
+@keyframes mxLetterIn{0%{opacity:0;rotate:-72deg;translate:0 .34em;scale:.82}60%{rotate:6deg}100%{opacity:1;rotate:0deg;translate:0 0;scale:1}}
+@keyframes mxLetterOut{0%{opacity:1;rotate:0deg;translate:0 0}100%{opacity:0;rotate:64deg;translate:0 -.3em;scale:.86}}
+.mx-swap{display:inline-block;white-space:nowrap}
+.mx-l{display:inline-block;transform-origin:50% 88%;will-change:transform,opacity;animation:mxLetterIn .52s cubic-bezier(.2,1.5,.4,1) backwards;animation-delay:calc(var(--li) * .042s)}
+.mx-swap.out .mx-l{animation:mxLetterOut .34s cubic-bezier(.4,0,.7,0) forwards;animation-delay:calc(var(--li) * .028s)}
+.hero-stack .h-line:nth-child(2){animation-duration:11s;animation-delay:-2.5s;--fy:-12px;--pf:.5}
+.hero-stack .h-line:nth-child(3){animation-duration:13s;animation-delay:-5s;--fy:-6px;--pf:.4}
+.hero-stack .mx-w{display:inline-block;animation:mxWord 6.5s ease-in-out infinite;animation-delay:calc(var(--i) * -.3s)}
+.hero-script-overlay{animation:mxDrift 10s ease-in-out infinite}
+.hero-kicker{animation:mxFloatP 10s ease-in-out infinite;--fy:-5px;--pf:.2}
+.hero-sub{animation:mxFloatP 13s ease-in-out infinite;--fy:-4px;--pf:.14}
+.hero-photo-frame{animation:mxBreathe 15s ease-in-out infinite,mxSwayTiny 19s ease-in-out infinite}
+/* hero photo: pointer tilt + warm halo + light sweep + rim */
+.hero-media{--tiltx:0deg;perspective:1150px}
+.hero-photo-frame{rotate:y var(--tiltx);will-change:transform;transform-style:preserve-3d}
+.hero-media::before{content:"";position:absolute;left:4%;right:-6%;top:4%;bottom:6%;z-index:0;border-radius:50% 50% 26px 26px / 38% 38% 26px 26px;background:radial-gradient(58% 52% at 52% 38%,rgba(242,179,61,.42),rgba(230,104,74,.2) 56%,transparent 78%);filter:blur(30px);animation:mxHaloBreathe 12s ease-in-out infinite;pointer-events:none}
+@keyframes mxHaloBreathe{0%,100%{opacity:.45;scale:.97}50%{opacity:.9;scale:1.04}}
+.hero-photo-frame::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:50% 50% 18px 18px / 38% 38% 18px 18px;background:linear-gradient(104deg,transparent 38%,rgba(255,255,255,.32) 47%,rgba(255,255,255,.06) 53%,transparent 62%);background-size:260% 100%;background-repeat:no-repeat;animation:mxSheen 11s cubic-bezier(.5,0,.5,1) infinite;mix-blend-mode:overlay}
+@keyframes mxSheen{0%{background-position:150% 0;opacity:0}8%{opacity:1}42%{background-position:-90% 0;opacity:1}50%,100%{background-position:-90% 0;opacity:0}}
+.hero-photo .mx-rim{display:none}
+.hero-photo-tape{z-index:6}
+.hero-photo-tape{animation:mxSway 7s ease-in-out infinite}
+.hero-sticker{animation:mxFloatP 7.5s ease-in-out infinite;--fy:-13px;--pf:.6}
+.hero-ctas .btn-orange{animation:mxBreathe 3.6s ease-in-out infinite}
+.nav-donate{animation:mxBreathe 4.4s ease-in-out infinite}
+.btn-circ{display:inline-grid;animation:mxArrow 3.4s ease-in-out infinite}
+
+/* ---------- mission ---------- */
+.mission .eyebrow-script,.eyebrow-script{display:inline-block;animation:mxDrift 14s ease-in-out infinite}
+.mission-photos .m-photo-1{animation:mxBreathe 16s ease-in-out infinite}
+.mission-photos .m-photo-2{animation:mxBreathe 12s ease-in-out infinite;animation-delay:-4s}
+.float-card{animation:mxFloat 8s ease-in-out infinite;--fy:-14px}
+.float-card .f-icon{animation:mxSpinCW 22s linear infinite}
+.mission-statement .accent{display:inline-block;animation:mxWord 7s ease-in-out infinite}
+#mission-swap .mx-swap{white-space:normal}
+
+/* ---------- fanned cards ---------- */
+.fan-grid .fan-card{animation:mxFloat 12s ease-in-out infinite;--fy:-12px}
+.fan-grid .fan-card:nth-child(2){animation-duration:15s;animation-delay:-4s;--fy:-17px}
+.fan-grid .fan-card:nth-child(3){animation-duration:10s;animation-delay:-8s;--fy:-9px}
+.fan-card .fc-photo image-slot{animation:mxBreathe 14s ease-in-out infinite}
+.fan-card:nth-child(2) .fc-photo image-slot{animation-duration:11s;animation-delay:-3s}
+.fan-card:nth-child(3) .fc-photo image-slot{animation-duration:17s;animation-delay:-7s}
+.fan-card h3 .script,.pin-panel h3 .script,.display-h .script{display:inline-block;animation:mxWord 6.5s ease-in-out infinite}
+.fc-cta span,.spot-link span,.grants-how a{display:inline-block;animation:mxArrow 3.2s ease-in-out infinite}
+
+/* ---------- pinned split ---------- */
+.pin-img image-slot{animation:mxBreatheBig 18s ease-in-out infinite}
+.pin-img:nth-child(2) image-slot{animation-duration:14s;animation-delay:-5s}
+.pin-img:nth-child(3) image-slot{animation-duration:21s;animation-delay:-10s}
+.pin-num{animation:mxFloat 9s ease-in-out infinite;--fy:-10px}
+.pin-tags span{animation:mxFloat 10s ease-in-out infinite;--fy:-5px}
+.pin-tags span:nth-child(3n+2){animation-duration:13s;animation-delay:-3s}
+.pin-tags span:nth-child(3n){animation-duration:15s;animation-delay:-7s}
+.pin-progress .pp{animation:mxTwinkle 4s ease-in-out infinite}
+.pin-progress .pp:nth-child(2){animation-delay:-1.3s}
+.pin-progress .pp:nth-child(3){animation-delay:-2.6s}
+
+/* ---------- impact ---------- */
+.impact .stat{animation:mxFloat 12s ease-in-out infinite;--fy:-9px}
+.impact .stat:nth-child(2){animation-duration:15s;animation-delay:-3s}
+.impact .stat:nth-child(3){animation-duration:10s;animation-delay:-6s}
+.impact .stat:nth-child(4){animation-duration:17s;animation-delay:-9s}
+.stat-num{display:inline-block;animation:mxBreathe 6s ease-in-out infinite}
+.stat-num .suffix{display:inline-block;animation:mxWord 4.5s ease-in-out infinite}
+
+/* ---------- tag wall ---------- */
+.tag-wall .tag{animation:mxFloat 10s ease-in-out infinite;--fy:-7px}
+.tag-wall .tag:nth-child(4n+2){animation-duration:13s;animation-delay:-3s;--fy:-11px}
+.tag-wall .tag:nth-child(4n+3){animation-duration:16s;animation-delay:-6s;--fy:-5px}
+.tag-wall .tag:nth-child(4n){animation-duration:12s;animation-delay:-9s;--fy:-9px}
+.tag-wall .t-dot{animation:mxTwinkle 4.6s ease-in-out infinite}
+.tag-wall .tag:nth-child(2n) .t-dot{animation-delay:-1.7s}
+.tag-wall .tag:nth-child(3n) .t-dot{animation-delay:-3.2s}
+
+/* ---------- grants + calendar ---------- */
+.grant-card{animation:mxFloat 13s ease-in-out infinite;--fy:-11px}
+.grant-card:nth-child(2){animation-duration:10s;animation-delay:-5s}
+.grant-card .gc-photo image-slot{animation:mxBreathe 15s ease-in-out infinite}
+.cal-card{animation:mxFloat 12s ease-in-out infinite;--fy:-8px}
+.cal-card:nth-child(2){animation-duration:15s;animation-delay:-4s}
+.cal-card:nth-child(3){animation-duration:10s;animation-delay:-8s}
+
+/* ---------- spotlight, donate, footer ---------- */
+.spot-portrait .sp-frame{animation:mxBreathe 16s ease-in-out infinite}
+.spot-portrait .sp-sticker{animation:mxFloat 7s ease-in-out infinite;--fy:-12px}
+.spot-quote blockquote .script{display:inline-block;animation:mxWord 7.5s ease-in-out infinite}
+.give-card{animation:mxSwayTiny 18s ease-in-out infinite}
+.give-amounts button{animation:mxBreathe 7s ease-in-out infinite}
+.give-amounts button:nth-child(2){animation-delay:-1.4s}
+.give-amounts button:nth-child(3){animation-delay:-2.8s}
+.give-amounts button:nth-child(4){animation-delay:-4.2s}
+.donate-points li::before{display:inline-block}
+.f-logo img,.footer-brand img{animation:mxFloat 10s ease-in-out infinite;--fy:-6px}
+.footer-watermark{animation:mxDrift 24s ease-in-out infinite}
+.f-social a,.site-footer .social a{animation:mxFloat 8s ease-in-out infinite;--fy:-5px}
+.f-social a:nth-child(2),.site-footer .social a:nth-child(2){animation-delay:-2s}
+.f-social a:nth-child(3),.site-footer .social a:nth-child(3){animation-delay:-4s}
+.f-social a:nth-child(4),.site-footer .social a:nth-child(4){animation-delay:-6s}
+
+/* scroll-velocity lean */
+.fan-grid,.tag-wall{rotate:calc(var(--mxv) * .35deg);transition:rotate .5s ease-out}
+.impact-grid,.cal-grid{rotate:calc(var(--mxv) * .2deg);transition:rotate .6s ease-out}
+
+@media (prefers-reduced-motion:reduce){
+  .mx-hero-decor{display:none}
+  .hero-media::before,.hero-photo-frame::after{display:none}
+  *{animation-name:none!important}
+  .fan-grid,.tag-wall,.impact-grid,.cal-grid{rotate:0deg!important}
+}
+body.motion-off .mx-hero-decor{display:none}
+body.motion-off .h-line,body.motion-off .mx-w,body.motion-off .hero-kicker,body.motion-off .hero-sub,
+body.motion-off .hero-script-overlay,body.motion-off .hero-photo-frame,body.motion-off .hero-photo-tape,
+body.motion-off .hero-sticker,body.motion-off .btn,body.motion-off .btn-circ,body.motion-off .doodle,
+body.motion-off .hero-media::before,body.motion-off .hero-photo-frame::after,
+body.motion-off .grain::after,body.motion-off .m-photo-1,body.motion-off .m-photo-2,
+body.motion-off .float-card,body.motion-off .f-icon,body.motion-off .fan-card,body.motion-off image-slot,
+body.motion-off .pin-num,body.motion-off .pin-tags span,body.motion-off .pp,body.motion-off .stat,
+body.motion-off .stat-num,body.motion-off .tag,body.motion-off .t-dot,body.motion-off .grant-card,
+body.motion-off .cal-card,body.motion-off .sp-frame,body.motion-off .sp-sticker,body.motion-off .give-card,
+body.motion-off .give-amounts button,body.motion-off .script,body.motion-off .eyebrow-script,
+body.motion-off .accent,body.motion-off .f-social a,body.motion-off .f-logo img,
+body.motion-off .footer-watermark{animation-name:none!important;translate:none!important;rotate:none!important;scale:none!important}
+body.motion-off .fan-grid,body.motion-off .tag-wall,body.motion-off .impact-grid,body.motion-off .cal-grid{rotate:0deg!important}

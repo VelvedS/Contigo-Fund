@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contigo Fund — Homepage Concept 2 · Movement Poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Archivo:wght@400;500;600;700&amp;family=Kaushan+Script&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="contigo-home-v2/styles2.css">
+<link rel="stylesheet" href="contigo-home-v2/motion2-plus.css">
+</head>
+<body>
+
+<!-- ★ Signature tri-color brand banner -->
+<div class="tricolor" data-anno="Container — 3 flex columns, brand banner (Orange/Teal/Purple)"><span></span><span></span><span></span></div>
+
+<!-- ============ HEADER — transparent over hero, solid on scroll (Faun) ============ -->
+<header class="site-header" data-anno="Header template — fixed, transparent → solid cream on scroll">
+  <div class="wrap nav-row">
+    <a class="site-logo" href="#top" aria-label="Contigo Fund home">
+      <img src="contigo-home/logo-fund-white.png" alt="Contigo Fund">
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="nav-link" href="#mission">About</a>
+      <a class="nav-link" href="#grants">Grant Opportunities</a>
+      <a class="nav-link" href="#impact">Impact</a>
+      <a class="nav-link" href="#calendar">Community Calendar</a>
+      <a class="nav-link" href="#footer">Resources</a>
+      <a class="nav-link" href="#footer">Contact</a>
+      <a class="btn btn-orange nav-donate" href="#donate">Donate <span class="btn-circ">→</span></a>
+      <button class="nav-burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ 1 · HERO — textured charcoal movement poster ============ -->
+<section class="hero grain" data-anno="Container — dark textured bg · entrance stagger · shape divider: torn edge">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="hero-kicker">Participatory philanthropy · Central Florida</p>
+        <h1 class="hero-stack hero-stack--script" id="hero-stack" data-anno="Animated Headline widget — script lockup, brush underline">
+          <span class="h-line hl-script">Contigo means</span>
+          <span class="h-line hl-script hl-accent">with you.</span>
+          <span class="hl-brush" aria-hidden="true"></span>
+        </h1>
+        <p class="hero-sub">We are with queer, trans, Latinx, immigrant, Black, and Brown communities across Central Florida — moving resources, relationships, and trust into community hands for the long haul.</p>
+        <div class="hero-ctas" data-anno="Button widgets — pill + circular arrow icon">
+          <a class="btn btn-orange" href="#donate">Donate <span class="btn-circ">→</span></a>
+          <a class="btn btn-cream-line" href="#grants">Explore Grant Opportunities <span class="btn-circ">→</span></a>
+        </div>
+      </div>
+      <div class="hero-media" data-anno="Image — cut-out arch frame · Motion: rotate 2.5° / hover 0°">
+        <div class="hero-photo-frame" style="margin-left: -34px; margin-top: -56px">
+          <span class="hero-photo-tape" aria-hidden="true"></span>
+          <image-slot id="v2-hero-pride" class="hero-photo" mask="ellipse(120% 100% at 50% 100%)" shape="rounded" radius="18"
+            src="contigo-home-v2/photos/v2-hero-pride.jpg"
+            placeholder="HERO PHOTO — community celebration, cut-out style: warm, candid, joyful"></image-slot>
+        </div>
+        <span class="hero-sticker script" aria-hidden="true">¡juntos!</span>
+      </div>
+    </div>
+  </div>
+  <svg class="doodle hero-rays" viewBox="0 0 100 70" fill="none" stroke="#F2B33D" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+    <line x1="50" y1="40" x2="50" y2="6"></line>
+    <line x1="34" y1="44" x2="20" y2="16"></line>
+    <line x1="66" y1="44" x2="80" y2="16"></line>
+    <line x1="24" y1="54" x2="4" y2="38"></line>
+    <line x1="76" y1="54" x2="96" y2="38"></line>
+  </svg>
+  <svg class="doodle hero-rays-2" viewBox="0 0 100 70" fill="none" stroke="#E6684A" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+    <line x1="50" y1="40" x2="50" y2="10"></line>
+    <line x1="32" y1="46" x2="16" y2="22"></line>
+    <line x1="68" y1="46" x2="84" y2="22"></line>
+  </svg>
+  <svg class="torn" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true" data-anno="Shape divider — custom torn-edge mask">
+    <path fill="#FAF4EA" d="M0 34 L0 18 L40 24 L85 10 L130 22 L190 14 L250 26 L310 10 L370 20 L430 13 L490 25 L550 9 L610 21 L670 15 L730 27 L790 11 L850 23 L910 14 L970 25 L1030 10 L1090 22 L1150 13 L1200 19 L1200 34 Z"></path>
+  </svg>
+</section>
+
+<!-- ============ 2 · MISSION SNAPSHOT ============ -->
+<section class="mission" id="mission" data-anno="Container — cream · script eyebrow + condensed statement + tilted photo cluster">
+  <div class="wrap">
+    <div class="mission-grid">
+      <div data-reveal>
+        <span class="eyebrow-script eyebrow-script--teal script">Nuestra misión</span>
+        <h2 class="display-h mission-statement">We move resources, relationships &amp; trust into <span class="accent" id="mission-swap">community hands.</span></h2>
+        <p class="mission-copy">Contigo Fund supports LGBTQ+ communities and communities of color through <strong>community-led grantmaking, leadership development, movement building, and long-term infrastructure</strong>. Born in the aftermath of Pulse, Contigo has evolved from rapid response into durable community infrastructure — toward a Central Florida where LGBTQ+, Latinx, immigrant, Black, Trans, youth, and communities of color have the resources, safety, leadership, and power to thrive.</p>
+      </div>
+      <div class="mission-photos" data-reveal="right" data-anno="Image cluster — Motion: rotate ±3-5° · floating Icon Box card">
+        <image-slot id="v2-mission-1" class="m-photo-1" shape="rounded" radius="18"
+          src="contigo-home-v2/photos/v2-mission-1.webp"
+          placeholder="Convening / community meeting"></image-slot>
+        <image-slot id="v2-mission-2" class="m-photo-2" shape="rounded" radius="18"
+          src="contigo-home-v2/photos/v2-mission-2.webp"
+          placeholder="Celebration / joy"></image-slot>
+        <div class="float-card float-card--1">
+          <span class="f-icon" aria-hidden="true">✸</span>
+          <span>From rapid response<br>to long-term power</span>
+        </div>
+        <svg class="doodle mission-rays" viewBox="0 0 100 70" fill="none" stroke="#E84116" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+          <line x1="50" y1="40" x2="50" y2="8"></line>
+          <line x1="33" y1="45" x2="18" y2="20"></line>
+          <line x1="67" y1="45" x2="82" y2="20"></line>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 · EDUCATE / GIVE / CONNECT — fanned duotone cards ============ -->
+<section class="fanned" data-anno="Container — cream · fanned rotated cards, entrance rotation + stagger, straighten on hover">
+  <svg class="doodle fanned-rays" viewBox="0 0 100 70" fill="none" stroke="#198087" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+    <line x1="50" y1="42" x2="50" y2="8"></line>
+    <line x1="32" y1="46" x2="16" y2="20"></line>
+    <line x1="68" y1="46" x2="84" y2="20"></line>
+    <line x1="22" y1="56" x2="2" y2="42"></line>
+    <line x1="78" y1="56" x2="98" y2="42"></line>
+  </svg>
+  <div class="wrap">
+    <div class="fanned-head" data-reveal>
+      <span class="eyebrow-script eyebrow-script--orange script">Juntos</span>
+      <h2 class="display-h">Three ways into the <span class="script">movimiento</span></h2>
+    </div>
+    <div class="fan-grid" data-fan>
+      <article class="fan-card fan-card--teal" data-anno="Card — Motion: rotate -7°, hover straighten">
+        <div class="fc-photo"><image-slot id="v2-fan-educate" src="contigo-home-v2/photos/v2-fan-educate.webp" placeholder="Educate — leaders teaching / storytelling"></image-slot></div>
+        <h3>Educate <span class="script">aprende</span></h3>
+        <p>Learn about the communities, leaders, and movements building safety, healing, and long-term community power across Central Florida.</p>
+        <a class="fc-cta" href="#pin">Learn the story <span>→</span></a>
+      </article>
+      <article class="fan-card fan-card--orange" data-anno="Card — Motion: rotate 2°, hover straighten">
+        <div class="fc-photo"><image-slot id="v2-fan-give" src="contigo-home-v2/photos/v2-fan-give.webp" placeholder="Give — grantee partners at work"></image-slot></div>
+        <h3>Give <span class="script">da</span></h3>
+        <p>Invest in the grassroots organizations and community-rooted leaders advancing liberation, justice, and long-term change.</p>
+        <a class="fc-cta" href="#donate">Make an investment <span>→</span></a>
+      </article>
+      <article class="fan-card fan-card--purple" data-anno="Card — Motion: rotate 6°, hover straighten">
+        <div class="fc-photo"><image-slot id="v2-fan-connect" src="contigo-home-v2/photos/v2-fan-connect.webp" placeholder="Connect — community gathering"></image-slot></div>
+        <h3>Connect <span class="script">únete</span></h3>
+        <p>Find grant opportunities, community events, resources, and ways to join the movement for a more just Central Florida.</p>
+        <a class="fc-cta" href="#calendar">Join the ecosystem <span>→</span></a>
+      </article>
+    </div>
+  </div>
+  <svg class="torn" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#151515" d="M0 34 L0 18 L40 24 L85 10 L130 22 L190 14 L250 26 L310 10 L370 20 L430 13 L490 25 L550 9 L610 21 L670 15 L730 27 L790 11 L850 23 L910 14 L970 25 L1030 10 L1090 22 L1150 13 L1200 19 L1200 34 Z"></path>
+  </svg>
+</section>
+
+<!-- ============ 4 · PINNED SPLIT-SCREEN — Movement / Liberation / Infrastructure ============ -->
+<section class="pin-section grain" id="pin" data-anno="Container — sticky: top (pinned left panel) · right column stacked full-bleed duotone images">
+  <div class="pin-grid">
+    <div class="pin-left" data-anno="Container — sticky top, offset 0, 100vh">
+      <span class="eyebrow-script eyebrow-script--gold script">Movimiento</span>
+      <div class="pin-panels">
+        <div class="pin-panel active" data-idea="0">
+          <h3>Movement building <span class="script">poder colectivo</span></h3>
+          <p>Not a vague phrase — real work. Contigo supports the organizations and leaders building infrastructure, relationships, strategy, and collective action across the region.</p>
+          <div class="pin-tags">
+            <span>Grantmaking</span><span>Organizing</span><span>Advocacy</span><span>Coalition-building</span><span>Rapid response</span><span>Community safety</span>
+          </div>
+        </div>
+        <div class="pin-panel" data-idea="1">
+          <h3>Liberation <span class="script">liberación</span></h3>
+          <p>Freedom, dignity, safety, belonging, joy, and self-determination — especially for LGBTQ+, Latinx, immigrant, Black, Trans, youth, and communities of color.</p>
+          <div class="pin-tags">
+            <span>Freedom</span><span>Dignity</span><span>Safety</span><span>Belonging</span><span>Joy</span><span>Self-determination</span>
+          </div>
+        </div>
+        <div class="pin-panel" data-idea="2">
+          <h3>Community infrastructure <span class="script">raíces</span></h3>
+          <p>Contigo strengthens the connective tissue between organizations: grassroots groups, trusted leaders, peer networks, leadership pipelines, rapid response systems, and regional coordination.</p>
+          <div class="pin-tags">
+            <span>Peer networks</span><span>Leadership pipelines</span><span>Rapid response systems</span><span>Regional coordination</span><span>Capacity-building</span>
+          </div>
+        </div>
+      </div>
+      <div class="pin-progress" aria-hidden="true"><span class="pp on"></span><span class="pp"></span><span class="pp"></span></div>
+    </div>
+    <div class="pin-right">
+      <div class="pin-img" data-anno="Image — full-bleed duotone (purple overlay)">
+        <image-slot id="v2-pin-1-street" shape="rect" src="contigo-home-v2/photos/v2-pin-1-street.jpg" placeholder="Movement building — rally / organizing in action"></image-slot>
+        <span class="pin-num" aria-hidden="true">01</span>
+      </div>
+      <div class="pin-img" data-anno="Image — full-bleed duotone (orange overlay)">
+        <image-slot id="v2-pin-2" shape="rect" src="contigo-home-v2/photos/v2-pin-2.webp" placeholder="Liberation — Pride / joy / celebration"></image-slot>
+        <span class="pin-num" aria-hidden="true">02</span>
+      </div>
+      <div class="pin-img" data-anno="Image — full-bleed duotone (teal overlay)">
+        <image-slot id="v2-pin-3-fair" shape="rect" src="contigo-home-v2/photos/v2-pin-3-fair.jpg" placeholder="Infrastructure — partners convening / planning"></image-slot>
+        <span class="pin-num" aria-hidden="true">03</span>
+      </div>
+    </div>
+  </div>
+  <svg class="torn" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#FAF4EA" d="M0 34 L0 18 L40 24 L85 10 L130 22 L190 14 L250 26 L310 10 L370 20 L430 13 L490 25 L550 9 L610 21 L670 15 L730 27 L790 11 L850 23 L910 14 L970 25 L1030 10 L1090 22 L1150 13 L1200 19 L1200 34 Z"></path>
+  </svg>
+</section>
+
+<!-- ============ 5 · IMPACT SNAPSHOT — counters ============ -->
+<section class="impact" id="impact" data-anno="Container — cream · Counter widgets animate on entry">
+  <svg class="doodle impact-rays" viewBox="0 0 100 70" fill="none" stroke="#F2B33D" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+    <line x1="50" y1="42" x2="50" y2="8"></line>
+    <line x1="32" y1="46" x2="16" y2="20"></line>
+    <line x1="68" y1="46" x2="84" y2="20"></line>
+  </svg>
+  <div class="wrap">
+    <div class="impact-head" data-reveal>
+      <div>
+        <span class="eyebrow-script eyebrow-script--purple script">Nuestra gente</span>
+        <h2 class="display-h" style="max-width: 22ch">Real resources, real infrastructure.</h2>
+      </div>
+      <p class="head-side">Since Pulse, Contigo has grown from rapid response into durable, community-led infrastructure. Numbers matter — and so do the stories behind them.</p>
+    </div>
+    <div class="impact-grid">
+      <div class="stat" data-reveal data-delay="0" data-anno="Counter widget — prefix $, suffix M+">
+        <div class="stat-num">$<span data-target="3.5" data-decimals="1">0</span><span class="suffix">M+</span></div>
+        <div class="stat-label">Moved &amp; mobilized</div>
+        <div class="stat-story">Flexible dollars to trusted grassroots organizations</div>
+      </div>
+      <div class="stat" data-reveal data-delay="120" data-anno="Counter widget">
+        <div class="stat-num"><span data-target="60">0</span><span class="suffix">+</span></div>
+        <div class="stat-label">Grantee partners</div>
+        <div class="stat-story">Community-rooted leaders supported beyond the check</div>
+      </div>
+      <div class="stat" data-reveal data-delay="240" data-anno="Counter widget">
+        <div class="stat-num"><span data-target="9">0</span></div>
+        <div class="stat-label">Counties served</div>
+        <div class="stat-story">A truly regional ecosystem across Central Florida</div>
+      </div>
+      <div class="stat" data-reveal data-delay="360" data-anno="Counter widget">
+        <div class="stat-num"><span data-target="10">0</span></div>
+        <div class="stat-label">Years since Pulse</div>
+        <div class="stat-story">From crisis response to long-term community power</div>
+      </div>
+    </div>
+  </div>
+  <svg class="torn" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#F7E6C9" d="M0 34 L0 18 L40 24 L85 10 L130 22 L190 14 L250 26 L310 10 L370 20 L430 13 L490 25 L550 9 L610 21 L670 15 L730 27 L790 11 L850 23 L910 14 L970 25 L1030 10 L1090 22 L1150 13 L1200 19 L1200 34 Z"></path>
+  </svg>
+</section>
+
+<!-- ============ 6 · WHAT WE SUPPORT — tag wall ============ -->
+<section class="support" data-anno="Container — sand band · tag wall, entrance fadeInUp stagger 60ms">
+  <div class="wrap">
+    <div class="support-head" data-reveal>
+      <span class="eyebrow-script eyebrow-script--orange script">Raíces</span>
+      <h2 class="display-h">What we support.</h2>
+    </div>
+    <div class="tag-wall">
+      <span class="tag tag--lg" data-reveal data-delay="0"><span class="t-dot" style="background: #E84116;"></span>Grassroots organizing</span>
+      <span class="tag tag--lg" data-reveal data-delay="60"><span class="t-dot" style="background: #198087;"></span>Leadership development</span>
+      <span class="tag tag--lg" data-reveal data-delay="120"><span class="t-dot" style="background: #5E2F8E;"></span>Immigrant justice</span>
+      <span class="tag" data-reveal data-delay="180"><span class="t-dot" style="background: #F2B33D;"></span>Racial justice</span>
+      <span class="tag tag--lg" data-reveal data-delay="240"><span class="t-dot" style="background: #E6684A;"></span>Trans justice</span>
+      <span class="tag" data-reveal data-delay="300"><span class="t-dot" style="background: #198087;"></span>Youth leadership</span>
+      <span class="tag" data-reveal data-delay="360"><span class="t-dot" style="background: #5E2F8E;"></span>Healing-centered engagement</span>
+      <span class="tag" data-reveal data-delay="420"><span class="t-dot" style="background: #E84116;"></span>Harm reduction</span>
+      <span class="tag" data-reveal data-delay="480"><span class="t-dot" style="background: #F2B33D;"></span>Community safety</span>
+      <span class="tag" data-reveal data-delay="540"><span class="t-dot" style="background: #198087;"></span>Nonpartisan civic engagement</span>
+      <span class="tag" data-reveal data-delay="600"><span class="t-dot" style="background: #E6684A;"></span>Advocacy</span>
+      <span class="tag" data-reveal data-delay="660"><span class="t-dot" style="background: #5E2F8E;"></span>Coalition-building</span>
+      <span class="tag" data-reveal data-delay="720"><span class="t-dot" style="background: #E84116;"></span>Capacity-building</span>
+    </div>
+  </div>
+  <svg class="torn" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#FAF4EA" d="M0 34 L0 18 L40 24 L85 10 L130 22 L190 14 L250 26 L310 10 L370 20 L430 13 L490 25 L550 9 L610 21 L670 15 L730 27 L790 11 L850 23 L910 14 L970 25 L1030 10 L1090 22 L1150 13 L1200 19 L1200 34 Z"></path>
+  </svg>
+</section>
+
+<!-- ============ 7 · GRANT OPPORTUNITIES — tilted campaign cards ============ -->
+<section class="grants" id="grants" data-anno="Container — cream · campaign cards, Motion: rotate ±2°, hover straighten">
+  <svg class="doodle grants-rays" viewBox="0 0 100 70" fill="none" stroke="#5E2F8E" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+    <line x1="50" y1="42" x2="50" y2="8"></line>
+    <line x1="32" y1="46" x2="16" y2="20"></line>
+    <line x1="68" y1="46" x2="84" y2="20"></line>
+  </svg>
+  <div class="wrap">
+    <div class="grants-head" data-reveal>
+      <div>
+        <span class="eyebrow-script eyebrow-script--teal script">Oportunidades</span>
+        <h2 class="display-h" style="white-space: nowrap">Grant opportunities.</h2>
+      </div>
+      <p class="head-side" style="max-width: 36ch; color: rgba(21,21,21,0.7);">Participatory, community-led grantmaking — decided with community, not for it.</p>
+    </div>
+    <div class="grant-cards">
+      <a class="grant-card grant-card--teal" href="#" data-reveal="tilt" data-delay="0" data-anno="CTA widget — category chips + pill arrow">
+        <div class="gc-photo"><image-slot id="v2-grant-1" src="contigo-home-v2/photos/v2-grant-1.webp" placeholder="Organizing / power building photo"></image-slot></div>
+        <div class="gc-chips"><span class="gc-chip">Open now</span><span class="gc-chip gc-chip--cream">General operating</span></div>
+        <h3>Movement &amp; Power Building</h3>
+        <p>Flexible, multi-year support for organizations building collective power — organizing, advocacy, leadership pipelines, and coalition work across the region.</p>
+        <div class="gc-meta"><span>LOI due June 30</span><span class="gc-arrow" aria-hidden="true">→</span></div>
+      </a>
+      <a class="grant-card grant-card--purple" href="#" data-reveal="tilt" data-delay="150" data-anno="CTA widget — category chips + pill arrow">
+        <div class="gc-photo"><image-slot id="v2-grant-2-cohort" src="contigo-home-v2/photos/v2-grant-2-cohort.png" placeholder="Immigrant community support photo"></image-slot></div>
+        <div class="gc-chips"><span class="gc-chip">Rolling</span><span class="gc-chip gc-chip--cream">Rapid response</span></div>
+        <h3>Immigrant Advocacy &amp; Defense Emergency</h3>
+        <p>Rapid-response resources for trusted organizations protecting immigrant communities — advocacy, defense, care navigation, and crisis support when it matters most.</p>
+        <div class="gc-meta"><span>Rolling deadline</span><span class="gc-arrow" aria-hidden="true">→</span></div>
+      </a>
+    </div>
+    <p class="grants-how" data-reveal><a href="#">How our participatory grantmaking works →</a></p>
+  </div>
+</section>
+
+<!-- ============ 8 · COMMUNITY CALENDAR — news-grid pattern ============ -->
+<section class="calendar" id="calendar" data-anno="Container — Posts/Loop grid widget (events) · entrance stagger">
+  <div class="wrap">
+    <div class="cal-head" data-reveal>
+      <div>
+        <span class="eyebrow-script eyebrow-script--purple script">Comunidad</span>
+        <h2 class="display-h">The community calendar.</h2>
+      </div>
+      <p class="head-side" style="max-width: 38ch; color: rgba(21,21,21,0.7);">Convenings, deadlines, healing spaces, and celebrations — Contigo is a regional hub, not just a funder.</p>
+    </div>
+    <div class="cal-grid">
+      <a class="cal-card" href="#" data-reveal data-delay="0">
+        <div class="cc-top">
+          <span class="cc-date"><span class="d-num">30</span><span class="d-mon">Jun</span></span>
+          <span class="cc-tag cc-tag--orange">Grant deadline</span>
+        </div>
+        <h4>Movement &amp; Power Building — LOI deadline</h4>
+        <p class="cc-meta">Letters of intent due · submitted online</p>
+        <span class="cc-link">Details <span>→</span></span>
+      </a>
+      <a class="cal-card" href="#" data-reveal data-delay="120">
+        <div class="cc-top">
+          <span class="cc-date"><span class="d-num">14</span><span class="d-mon">Jul</span></span>
+          <span class="cc-tag cc-tag--teal">Convening</span>
+        </div>
+        <h4>Regional Grantee Convening</h4>
+        <p class="cc-meta">Orlando · grantee partners + community leaders</p>
+        <span class="cc-link">Details <span>→</span></span>
+      </a>
+      <a class="cal-card" href="#" data-reveal data-delay="240">
+        <div class="cc-top">
+          <span class="cc-date"><span class="d-num">25</span><span class="d-mon">Jul</span></span>
+          <span class="cc-tag cc-tag--purple">Healing space</span>
+        </div>
+        <h4>Sanación — Community Healing Circle</h4>
+        <p class="cc-meta">Kissimmee · open to community · bilingual space</p>
+        <span class="cc-link">Details <span>→</span></span>
+      </a>
+    </div>
+  </div>
+  <svg class="torn" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#198087" d="M0 34 L0 18 L40 24 L85 10 L130 22 L190 14 L250 26 L310 10 L370 20 L430 13 L490 25 L550 9 L610 21 L670 15 L730 27 L790 11 L850 23 L910 14 L970 25 L1030 10 L1090 22 L1150 13 L1200 19 L1200 34 Z"></path>
+  </svg>
+</section>
+
+<!-- ============ 9 · STORY / PARTNER SPOTLIGHT — dark teal band ============ -->
+<section class="spotlight grain" data-anno="Container — teal textured band · duotone portrait + pull quote">
+  <div class="wrap">
+    <div class="spotlight-inner">
+      <div class="spot-portrait" data-reveal="left" data-anno="Image — duotone arch frame, Motion: rotate -3°">
+        <div class="sp-frame">
+          <image-slot id="v2-spot" shape="rect" src="contigo-home-v2/photos/v2-spot.webp" placeholder="PARTNER PORTRAIT — grantee leader, warm + candid"></image-slot>
+        </div>
+        <span class="sp-sticker script" aria-hidden="true">familia</span>
+      </div>
+      <div class="spot-quote" data-reveal data-delay="150">
+        <span class="eyebrow-script eyebrow-script--gold script">Historia de la comunidad</span>
+        <blockquote>“Contigo didn't just fund us — they stood with us. When our community needed rapid response, they were the first call. That's <span class="script">familia</span>.”</blockquote>
+        <div class="spot-attr">
+          <strong>Partner name — real grantee quote TBD</strong>
+          <span>Executive Director, grantee organization</span>
+        </div>
+        <a class="spot-link" href="#">Read the full story <span>→</span></a>
+      </div>
+    </div>
+  </div>
+  <svg class="doodle spot-rays" viewBox="0 0 100 70" fill="none" stroke="#F2B33D" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+    <line x1="50" y1="42" x2="50" y2="8"></line>
+    <line x1="32" y1="46" x2="16" y2="20"></line>
+    <line x1="68" y1="46" x2="84" y2="20"></line>
+  </svg>
+  <svg class="torn" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#FAF4EA" d="M0 34 L0 18 L40 24 L85 10 L130 22 L190 14 L250 26 L310 10 L370 20 L430 13 L490 25 L550 9 L610 21 L670 15 L730 27 L790 11 L850 23 L910 14 L970 25 L1030 10 L1090 22 L1150 13 L1200 19 L1200 34 Z"></path>
+  </svg>
+</section>
+
+<!-- ============ 10 · DONATE — split w/ GiveWP-style form ============ -->
+<section class="donate" id="donate" data-anno="Container — cream split · GiveWP form embed right">
+  <div class="wrap">
+    <div class="donate-grid">
+      <div data-reveal>
+        <span class="eyebrow-script eyebrow-script--orange script">Invierte en comunidad</span>
+        <h2 class="display-h">Invest in the leaders building <span class="script" style="font-size: 62px">poder</span></h2>
+        <p class="donate-sub">Your support helps move flexible resources to trusted organizations advancing safety, healing, advocacy, and liberation — sustaining the community infrastructure building long-term power across Central Florida.</p>
+        <ul class="donate-points">
+          <li>Flexible dollars, moved by community-led decisions</li>
+          <li>Sustains rapid response when crisis hits</li>
+          <li>Builds infrastructure that outlasts any one program</li>
+        </ul>
+      </div>
+      <div class="give-card" data-reveal="right" data-delay="100" data-anno="GiveWP donation form — presets + frequency toggle">
+        <h4>Give <span class="script">con amor</span></h4>
+        <div class="freq-toggle" role="group" aria-label="Donation frequency">
+          <button type="button" class="active">One-time</button>
+          <button type="button">Monthly ♥</button>
+        </div>
+        <div class="give-amounts">
+          <button type="button">$25</button>
+          <button type="button" class="active">$50</button>
+          <button type="button">$100</button>
+          <button type="button">$250</button>
+          <button type="button">$500</button>
+          <button type="button">$1k</button>
+        </div>
+        <div class="give-custom">
+          <span>$</span>
+          <input type="text" inputmode="numeric" placeholder="Custom amount" aria-label="Custom donation amount">
+        </div>
+        <button type="button" class="btn btn-orange btn-plain">Donate to Contigo Fund</button>
+        <p class="give-note">Tax-deductible · secure giving · fiscal sponsor details TBD</p>
+      </div>
+    </div>
+  </div>
+  <svg class="torn" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#151515" d="M0 34 L0 18 L40 24 L85 10 L130 22 L190 14 L250 26 L310 10 L370 20 L430 13 L490 25 L550 9 L610 21 L670 15 L730 27 L790 11 L850 23 L910 14 L970 25 L1030 10 L1090 22 L1150 13 L1200 19 L1200 34 Z"></path>
+  </svg>
+</section>
+
+</main>
+
+<!-- ============ FOOTER — dark, torn edge, giant watermark ============ -->
+<footer class="site-footer grain" id="footer" data-anno="Footer template — dark · giant low-contrast script watermark">
+  <div class="wrap">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <span class="f-logo"><img src="contigo-home/logo-fund-cream.png" alt="Contigo Fund"></span>
+        <p>Building long-term community power across Central Florida — with LGBTQ+, Latinx, immigrant, Black, Trans, youth, and communities of color.</p>
+      </div>
+      <div class="footer-col">
+        <h5 class="script">Explora</h5>
+        <ul>
+          <li><a href="#mission">About</a></li>
+          <li><a href="#grants">Grant Opportunities</a></li>
+          <li><a href="#impact">Impact</a></li>
+          <li><a href="#calendar">Community Calendar</a></li>
+          <li><a href="#">Resources</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5 class="script">Conecta</h5>
+        <ul>
+          <li><a href="#donate">Donate</a></li>
+          <li><a href="#">Contact us</a></li>
+          <li><a href="#">Press &amp; reports</a></li>
+          <li><a href="#">Rapid response resources</a></li>
+        </ul>
+      </div>
+      <div class="footer-col newsletter">
+        <h5 class="script">Quédate cerca</h5>
+        <p>News, grant deadlines, and community events — straight to your inbox.</p>
+        <form onsubmit="return false;">
+          <input type="email" placeholder="Your email" aria-label="Email address">
+          <button type="submit">Sign up</button>
+        </form>
+        <div class="socials">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Facebook">FB</a>
+          <a href="#" aria-label="LinkedIn">IN</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-watermark script" aria-hidden="true">Contigo</div>
+    <div class="footer-legal">
+      <span>© 2026 Contigo Fund · Central Florida</span>
+      <span>Fiscal sponsor line TBD · Privacy</span>
+    </div>
+  </div>
+  <div class="tricolor tricolor--thin"><span></span><span></span><span></span></div>
+</footer>
+
+<!-- image slot component (drag-and-drop photo placeholders) -->
+<script src="contigo-home/image-slot.js"></script>
+<!-- motion engine — maps to Elementor Pro Motion Effects + GSAP add-on -->
+<script src="contigo-home-v2/motion2.js"></script>
+<script src="contigo-home-v2/motion2-plus.js"></script>
+
+<!-- Tweaks panel (React) -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="contigo-home/tweaks-panel.jsx"></script>
+<script type="text/babel" src="contigo-home-v2/tweaks2.jsx"></script>
+
+</body>
+</html>
